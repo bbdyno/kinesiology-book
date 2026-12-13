@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bbdyno.github.io/kinesiology-book/sitemap.xml

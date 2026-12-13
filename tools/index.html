@@ -1,0 +1,2592 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>헬스 운동학 무료 계산·부하 변수 대체 동작 진단기 · 숫자와 도면으로 끝내는 헬스 운동학</title>
+<meta name="description" content="설치·회원가입 없이 바로 쓰는 불편 부위별 120선 대체 동작 진단기, 1회 최대 무게 3대 공식(에플리·브르지키·롬바르디) 및 바벨 원판 조합 계산기, 주간 분할·디로드 진단기.">
+<meta property="og:title" content="헬스 운동학 무료 계산·부하 변수 대체 동작 진단기">
+<meta property="og:description" content="7가지 부하 변수 120선 대체 동작 진단 · 1회 최대 무게·원판 계산 · 주간 분할 추천">
+<meta property="og:image" content="../img/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F3144'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23F8F6F0'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%231F3144'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* 정통 한국 출판사 도서 부록 웹 도구 스타일 (에디토리얼 명조·고딕 조판, ../style.css 완벽 호환) */
+  @font-face {
+    font-family: "Noto Serif KR";
+    src: url("../fonts/NotoSerifKR-Variable.ttf") format("truetype");
+    font-weight: 200 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Noto Sans KR";
+    src: url("../fonts/NotoSansKR-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #F8F6F0;
+    --paper: #F8F6F0;
+    --sheet: #FFFFFF;
+    --tint: #F2EFE7;
+    --warm: #F2EFE7;
+    --ink: #1B1A18;
+    --ink2: #4E4A42;
+    --mute: #7A756C;
+    --rule: #DFD9CC;
+    --rule-strong: #2C2A27;
+    --accent: #1F3144;
+    --accent-tint: #EDF1F5;
+    --warn: #7D382E;
+    --warn-tint: #F7F0EE;
+    /* 기존 스크립트 인라인 변수 호환 별칭 */
+    --blue: #1F3144;
+    --blue-tint: #EDF1F5;
+    --signal: #7D382E;
+    --signal-ink: #7D382E;
+    --signal-tint: #F7F0EE;
+    --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", Georgia, serif;
+    --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --head: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", Georgia, serif;
+    --mono: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16.5px/1.75 var(--sans);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding-inline: 24px; }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    margin: 0;
+    color: var(--ink);
+  }
+  p { margin: 0 0 14px; }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--sans);
+    font-weight: 600;
+    padding: 11px 18px;
+    border: 1px solid var(--ink);
+    font-size: 14.5px;
+    line-height: 1.35;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn.ghost {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+  .btn.ghost:hover {
+    background: var(--tint);
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .btn.sig {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid var(--accent);
+  }
+  .btn.sig:hover {
+    background: #162433;
+    border-color: #162433;
+    color: #FFFFFF;
+  }
+
+  button, input, select {
+    font-family: var(--sans);
+    border-radius: 0;
+  }
+  button, select, input:not([type="range"]) {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  button { cursor: pointer; }
+  input:focus, button:focus-visible, a:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* 상단 에디토리얼 헤더 */
+  header.top {
+    border-bottom: 1px solid var(--rule);
+    background: rgba(248, 246, 240, 0.94);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  header.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-block: 14px;
+  }
+  header.top .brand {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 16.5px;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  header.top nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  header.top nav a {
+    color: var(--ink2);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  header.top nav a:hover {
+    color: var(--ink);
+  }
+  header.top nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom-color: var(--accent);
+  }
+
+  /* 표제부 히어로 (격자무늬·원색 배제, 정통 단행본 간지 톤) */
+  .hero.tools-hero {
+    background: var(--tint);
+    color: var(--ink);
+    position: relative;
+    overflow: visible;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero.tools-hero::before {
+    content: none;
+    display: none;
+  }
+  .hero.tools-hero .wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.28fr 0.92fr;
+    gap: 36px;
+    align-items: center;
+    padding-block: 48px 46px;
+  }
+  @media (max-width: 860px) {
+    .hero.tools-hero .wrap {
+      grid-template-columns: 1fr;
+      padding-block: 32px 30px;
+      gap: 22px;
+    }
+  }
+  .hero.tools-hero .badge {
+    display: inline-block;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    padding: 5px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 16px;
+  }
+  .hero.tools-hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 3.9vw, 42px);
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .hero.tools-hero p.lead {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.78;
+    color: var(--ink2);
+    max-width: 40em;
+    margin: 0;
+  }
+  .tools-hero .quick-jump {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .tools-hero .quick-jump .btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .tools-hero .quick-jump .btn:first-child {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .tools-hero .quick-jump .btn:first-child:hover {
+    background: #162433;
+    border-color: #162433;
+  }
+  .shock-card {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-top: 1px solid var(--rule-strong);
+    box-shadow: none;
+  }
+  .shock-card .bar {
+    background: var(--paper);
+    color: var(--ink2);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .shock-card .body {
+    padding: 14px 18px;
+    font-size: 14.5px;
+    line-height: 1.66;
+    color: var(--ink2);
+  }
+  .shock-card .item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .shock-card .item:last-child {
+    border-bottom: none;
+  }
+  .shock-card .item b {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* 본문 섹션 & 패널 */
+  .tool-sec {
+    padding-block: 56px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .tool-sec.alt {
+    background: var(--tint);
+  }
+  .tool-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 16px;
+    margin-bottom: 26px;
+  }
+  .tool-head h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .tool-head p {
+    margin: 0;
+    font-family: var(--serif);
+    color: var(--ink2);
+    font-size: 15.5px;
+    line-height: 1.72;
+    max-width: 56em;
+  }
+  .tool-panel {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-top: 1px solid var(--rule-strong);
+    box-shadow: none;
+    padding: 26px;
+  }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .ctrl-label .sub-hint {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--mute);
+  }
+
+  /* 도구 1: 8대 주의 상황 버튼 & 변수 막대 */
+  .cond-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 900px) {
+    .cond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .cond-grid { grid-template-columns: 1fr; }
+  }
+  .cond-btn {
+    text-align: left;
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .cond-btn:hover {
+    background: var(--paper);
+    border-color: var(--rule-strong);
+  }
+  .cond-btn .c-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.35;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .cond-btn .c-state {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink2);
+    flex-shrink: 0;
+  }
+  .cond-btn .c-vars {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mute);
+  }
+  .cond-btn.is-active {
+    background: var(--warn-tint);
+    border: 1px solid var(--warn);
+    box-shadow: none;
+  }
+  .cond-btn.is-active .c-state {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #FFFFFF;
+  }
+  .cond-btn.is-active .c-vars {
+    color: var(--warn);
+    font-weight: 600;
+  }
+
+  .var-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 10px 14px;
+    margin-bottom: 20px;
+  }
+  .var-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .var-pill {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink2);
+  }
+  .var-pill.is-blocked {
+    background: var(--warn-tint);
+    color: var(--warn);
+    border-color: var(--warn);
+    font-weight: 600;
+  }
+  .btn-mini {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-mini:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* 계열 필터 & 검색창 */
+  .search-family-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .search-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    color: var(--ink);
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .search-input::placeholder {
+    color: var(--mute);
+  }
+  .family-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .fam-btn {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink2);
+    padding: 6px 11px;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .fam-btn:hover {
+    background: var(--tint);
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .fam-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    background: var(--tint);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 0;
+  }
+  .status-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .st-btn {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink2);
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-btn:hover {
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .st-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .st-btn.st-caution.is-active {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #FFFFFF;
+  }
+  .st-btn.st-safe.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .status-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink2);
+  }
+  .btn-expand {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .btn-expand:hover {
+    border-color: var(--rule-strong);
+    background: var(--paper);
+  }
+
+  /* 120선 결과 컨테이너 */
+  .results-frame {
+    border: 1px solid var(--rule);
+    border-top: none;
+    background: var(--paper);
+    padding: 16px;
+    max-height: 760px;
+    overflow-y: auto;
+  }
+  .results-frame.is-expanded {
+    max-height: none;
+    overflow-y: visible;
+  }
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 840px) {
+    .ex-grid { grid-template-columns: 1fr; }
+  }
+  .ex-card {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .ex-card.is-caution {
+    border: 1px solid var(--warn);
+    box-shadow: none;
+  }
+  .ex-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--accent-tint);
+  }
+  .ex-card.is-caution .ex-card-top {
+    background: var(--warn-tint);
+    border-bottom-color: #E3D2CE;
+  }
+  .status-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+  }
+  .status-badge.is-caution {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #FFFFFF;
+  }
+  .status-badge.is-safe {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .ex-meta {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mute);
+  }
+  .ex-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .ex-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.32;
+    margin: 0;
+    color: var(--ink);
+  }
+  .ex-primary {
+    font-size: 13.5px;
+    color: var(--ink2);
+    font-weight: 500;
+  }
+  .ex-vars {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ex-var-tag {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink2);
+  }
+  .ex-var-tag.is-hit {
+    background: var(--warn-tint);
+    color: var(--warn);
+    border-color: var(--warn);
+    font-weight: 600;
+  }
+  .ex-var-tag.is-zero {
+    background: var(--accent-tint);
+    color: var(--accent);
+    border-color: #C7D2DE;
+    font-weight: 600;
+  }
+  .ex-caution-box {
+    font-size: 13.5px;
+    line-height: 1.56;
+    padding: 8px 11px;
+    border-left: 2px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .ex-card.is-caution .ex-caution-box {
+    border-left-color: var(--warn);
+    background: var(--warn-tint);
+  }
+  .ex-subs {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+  }
+  .ex-subs-head {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--tint);
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 10px;
+  }
+  .ex-sub-row {
+    padding: 7px 10px;
+    border-bottom: 1px solid #EFECE3;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .ex-sub-row:last-child {
+    border-bottom: none;
+  }
+  .ex-sub-rank {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    margin-right: 6px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink2);
+  }
+  .ex-card.is-caution .ex-sub-rank {
+    background: var(--accent-tint);
+    color: var(--accent);
+    border-color: #C7D2DE;
+  }
+  .ex-cue {
+    margin-top: auto;
+    font-size: 13.5px;
+    line-height: 1.54;
+    padding: 8px 11px;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-tint);
+    color: var(--ink);
+  }
+  .empty-state {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    padding: 32px 20px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--ink2);
+  }
+
+  /* 표 공통 스타일 (민음사·사이언스북스 조판 규격) */
+  .tw { overflow-x: auto; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 11px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  th {
+    font-weight: 600;
+    font-size: 13.5px;
+    background: var(--tint);
+    border-top: none;
+    border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink);
+  }
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+  #tool-1rm th:nth-child(3),
+  #tool-1rm th:nth-child(4),
+  #tool-1rm td:nth-child(3),
+  #tool-1rm td:nth-child(4) {
+    white-space: nowrap;
+  }
+
+  /* 도구 2: 1회 최대 무게 & 원판 계산기 */
+  .rm-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .rm-layout { grid-template-columns: 1fr; }
+  }
+  .field-box {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .field-box:last-child {
+    margin-bottom: 0;
+  }
+  .field-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+  .field-title .sub-hint {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--mute);
+  }
+  .num-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .num-input {
+    width: 116px;
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 21px;
+    font-weight: 600;
+    padding: 8px 10px;
+    text-align: right;
+  }
+  .step-btns {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .step-btn {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 10px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .step-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .rep-range {
+    width: 100%;
+    margin-top: 12px;
+    accent-color: var(--accent);
+    height: 6px;
+    cursor: pointer;
+  }
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .seg-btn {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink2);
+    padding: 10px 12px;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .seg-btn:hover {
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .seg-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .rm-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 720px) {
+    .rm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .rm-stat {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    padding: 13px;
+  }
+  .rm-stat.is-avg {
+    background: var(--accent-tint);
+    border: 1px solid var(--accent);
+    box-shadow: none;
+  }
+  .rm-stat .s-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink2);
+  }
+  .rm-stat.is-avg .s-name {
+    color: var(--accent);
+  }
+  .rm-stat .s-val {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(20px, 1.9vw, 24px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 5px 0 3px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .rm-stat .s-sub {
+    font-size: 11.5px;
+    color: var(--mute);
+    line-height: 1.4;
+  }
+  .precision-note {
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--accent);
+    background: var(--accent-tint);
+    padding: 10px 13px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  /* 바벨 슬리브 원판 도판 시각화 */
+  .plate-zones {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .plate-zone-card {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    box-shadow: none;
+  }
+  .pz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--tint);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .pz-head .pz-total {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .pz-body {
+    padding: 14px;
+  }
+  .sleeve-diagram {
+    display: flex;
+    align-items: center;
+    min-height: 104px;
+    overflow-x: auto;
+    padding: 8px 6px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .bar-shaft {
+    width: 34px;
+    height: 14px;
+    background: var(--mute);
+    border: 1px solid var(--rule-strong);
+    flex-shrink: 0;
+  }
+  .bar-collar {
+    padding: 6px 8px;
+    height: 44px;
+    background: var(--rule-strong);
+    color: #FFFFFF;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule-strong);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .plate-stack {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding-inline: 2px;
+  }
+  .plate-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--rule-strong);
+    flex-shrink: 0;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .plate-block.p-20 { width: 30px; height: 92px; background: var(--ink); color: #FFFFFF; }
+  .plate-block.p-15 { width: 27px; height: 82px; background: var(--accent); color: #FFFFFF; }
+  .plate-block.p-10 { width: 25px; height: 72px; background: var(--warn); color: #FFFFFF; }
+  .plate-block.p-5 { width: 23px; height: 58px; background: var(--ink2); color: #FFFFFF; }
+  .plate-block.p-2-5 { width: 22px; height: 48px; background: var(--rule); color: var(--ink); }
+  .plate-block.p-1-25 { width: 24px; height: 40px; background: var(--sheet); color: var(--ink); writing-mode: horizontal-tb; font-size: 10px; }
+  .bar-tip {
+    flex: 1;
+    min-width: 24px;
+    height: 14px;
+    background: #B5AFA3;
+    border: 1px solid var(--rule-strong);
+    border-left: none;
+  }
+  .pz-text {
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink2);
+  }
+  .pz-text code {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 2px 6px;
+    color: var(--ink);
+  }
+
+  /* 도구 3: 주간 분할 진단기 */
+  .split-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 780px) {
+    .split-controls { grid-template-columns: 1fr; }
+  }
+  .days-group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .days-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .split-btn {
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink2);
+    padding: 11px 10px;
+    font-weight: 500;
+    font-size: 14.5px;
+    text-align: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .split-btn:hover {
+    background: var(--tint);
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .split-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: none;
+  }
+  .split-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) {
+    .split-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .split-kpis { grid-template-columns: 1fr; }
+  }
+  .split-kpi {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 14px;
+  }
+  .split-kpi .k-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .split-kpi .k-val {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .split-principle {
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--accent);
+    background: var(--accent-tint);
+    padding: 13px 15px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .timeline-12w {
+    margin-top: 18px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 15px;
+  }
+  .w12-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 10px;
+  }
+  @media (max-width: 780px) {
+    .w12-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  .w-cell {
+    border: 1px solid var(--rule);
+    padding: 8px 4px;
+    text-align: center;
+    background: var(--sheet);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink2);
+  }
+  .w-cell.is-deload {
+    background: var(--warn-tint);
+    border-color: var(--warn);
+    color: var(--warn);
+    font-weight: 600;
+  }
+  .w-cell .w-num {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  .w-cell.is-deload .w-num {
+    color: var(--warn);
+  }
+
+  /* 도서 안내 전환 상자 */
+  .conv-box {
+    margin-top: 26px;
+    border: 1px solid var(--rule);
+    border-top: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    box-shadow: none;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .conv-box.dark-bar {
+    padding: 0;
+    display: block;
+    box-shadow: none;
+  }
+  .conv-box.dark-bar .cb-top {
+    background: var(--accent);
+    color: var(--paper);
+    font-weight: 500;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .conv-box.dark-bar .cb-inner {
+    padding: 26px 24px;
+  }
+  .conv-text {
+    flex: 1 1 380px;
+  }
+  .conv-text .kicker {
+    margin-bottom: 6px;
+  }
+  .conv-text h3 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .conv-text p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink2);
+    line-height: 1.65;
+  }
+  .conv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .conv-actions .btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  /* 비의료 안내 고지 및 푸터 */
+  .disclaimer-band {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    padding-block: 24px;
+  }
+  .disclaimer-box {
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--warn);
+    background: var(--sheet);
+    padding: 15px 18px;
+    font-size: 13.8px;
+    line-height: 1.68;
+    color: var(--ink2);
+  }
+  .disclaimer-box strong {
+    color: var(--ink);
+  }
+  footer {
+    padding-block: 44px;
+    font: 400 13px/1.75 var(--sans);
+    color: var(--mute);
+    background: var(--tint);
+    border-top: 1px solid var(--rule);
+  }
+  footer .wrap {
+    display: grid;
+    gap: 6px;
+  }
+  footer a {
+    color: var(--ink2);
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 780px) {
+    header.top .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    header.top nav {
+      gap: 14px;
+    }
+    .tool-panel {
+      padding: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">숫자와 도면으로 끝내는 헬스 운동학</a>
+  <nav>
+    <a href="../index.html#spreads">본문 미리보기</a>
+    <a href="../index.html#toc">차례</a>
+    <a href="index.html" aria-current="page">부록 계산·진단기</a>
+    <a href="../help/index.html">질문 모음</a>
+    <a href="../trial/index.html">발췌본 읽기</a>
+    <a href="../index.html#editions">도서 구매</a>
+  </nav>
+</div></header>
+
+<section class="hero tools-hero"><div class="wrap">
+  <div>
+    <div class="badge">설치·회원가입 없음 · 책 7가지 부하 변수 &amp; 120선 데이터베이스 탑재</div>
+    <h1>헬스 운동학 무료 계산·부하 변수 대체 동작 진단기</h1>
+    <p class="lead">불편한 부위나 혈압·안압 조건을 누르면 문제 되는 부하 변수만 끄고 120개 동작의 1·2·3순위 대체 동작과 현장 큐잉을 즉시 찾아 줍니다. 1회 최대 무게 3대 공식과 바벨 원판 조합, 주간 분할까지 한 화면에서 바로 설계하세요.</p>
+    <div class="quick-jump">
+      <a class="btn" href="#tool-sub">1. 120선 대체 동작 진단</a>
+      <a class="btn ghost" href="#tool-1rm">2. 1회 최대 무게·원판 계산</a>
+      <a class="btn ghost" href="#tool-split">3. 주간 분할 추천</a>
+    </div>
+  </div>
+  <div class="shock-card">
+    <div class="bar"><span>현장 즉시 적용 매뉴얼 3종</span><span>단행본·키트 연동</span></div>
+    <div class="body">
+      <div class="item"><b>도구 01 · 대체 동작 120선:</b> 7가지 부하 변수(1~7번) 차단 스위치로 주의 동작과 안전 대체 동작 1·2·3순위를 즉시 구분</div>
+      <div class="item"><b>도구 02 · 1회 최대 무게·원판:</b> 에플리·브르지키·롬바르디 3종 평균과 20kg·15kg 바벨 한쪽 원판 적재 도면 자동 계산</div>
+      <div class="item"><b>도구 03 · 주간 분할 진단:</b> 가용 일수(주 2~5회)와 회복 컨디션에 맞춘 14장·32장 분할·목표 세트·디로드 주기 설계</div>
+    </div>
+  </div>
+</div></section>
+
+<main>
+  <!-- 도구 1: 120선 대체 동작 실시간 진단기 -->
+  <section class="tool-sec" id="tool-sub">
+    <div class="wrap">
+      <div class="tool-head">
+        <div>
+          <div class="kicker">도구 01 · 2장 · 4부(21~26장) · 5부(27~28장) · 부록 가 120선 연동</div>
+          <h2>불편 부위·주의 상황별 부하 변수 &amp; 120선 대체 동작 실시간 진단기</h2>
+          <p>현재 불편한 부위나 주의할 상황을 선택하면(복수 선택 가능) 겹치는 부하 변수를 즉시 차단하고, 120개 헬스 동작을 <strong>[주의·우회 권장]</strong>과 <strong>[현재 조건 적합]</strong>으로 구분해 보여 줍니다.</p>
+        </div>
+      </div>
+
+      <div class="tool-panel">
+        <div class="ctrl-label">
+          <span>1단계. 불편 부위·주의 상황 선택 (복수 선택 가능)</span>
+          <span class="sub-hint">버튼을 누를 때마다 7가지 부하 변수 스위치가 실시간으로 연동됩니다.</span>
+        </div>
+
+        <div class="cond-grid" id="condition-buttons" role="group" aria-label="불편 부위 및 주의 상황 선택"></div>
+
+        <div class="var-strip">
+          <div class="var-pills" id="var-status-pills" aria-live="polite"></div>
+          <button type="button" class="btn-mini" id="reset-tool1">선택 초기화</button>
+        </div>
+
+        <div class="ctrl-label">
+          <span>2단계. 동작 계열 필터 및 동작명 실시간 검색</span>
+          <span class="sub-hint">동작명, 주동근(대퇴사두근·광배근 등), 기구(바벨·덤벨·머신)로 바로 찾을 수 있습니다.</span>
+        </div>
+
+        <div class="search-family-bar">
+          <div class="search-wrap">
+            <input type="search" id="exercise-search" class="search-input" placeholder="동작명·주동근·기구 검색 (예: 스쿼트, 벤치프레스, 데드리프트, 로우, 머신)" aria-label="동작명 검색">
+            <button type="button" class="btn-mini" id="clear-search">검색 지우기</button>
+          </div>
+          <div class="family-row" id="family-filters" role="group" aria-label="동작 계열 필터"></div>
+        </div>
+
+        <div class="status-bar">
+          <div class="status-tabs" id="status-tabs" role="group" aria-label="진단 결과 상태 필터">
+            <button type="button" class="st-btn is-active" data-status="all">전체 결과 (<span id="cnt-all">120</span>)</button>
+            <button type="button" class="st-btn st-caution" data-status="caution">주의·우회 권장 (<span id="cnt-caution">0</span>)</button>
+            <button type="button" class="st-btn st-safe" data-status="safe">현재 조건 적합 (<span id="cnt-safe">120</span>)</button>
+          </div>
+          <div class="status-meta">
+            <span id="active-cond-summary">상황 미선택 · 전체 120선 표시 중</span>
+            <button type="button" class="btn-expand" id="toggle-expand">전체 목록 펼치기</button>
+          </div>
+        </div>
+
+        <div class="results-frame" id="results-frame">
+          <div class="ex-grid" id="exercise-results"></div>
+        </div>
+      </div>
+
+      <div class="conv-box">
+        <div class="conv-text">
+          <div class="kicker">실전 설계 키트 연계 · 120선 단독 핸드북 &amp; 316쪽 본책</div>
+          <h3>방금 계산한 내 중량과 대체 동작을 12주 증량·디로드 자동 수식 엑셀과 316쪽 정밀 도판 단행본으로 평생 소장하세요</h3>
+          <p>휴대폰·태블릿에서 3초 만에 찾아보는 120선 대체 동작 단독 핸드북과 7가지 부하 변수 원리 도면 64컷이 본책·키트판에 수록되어 있습니다.</p>
+        </div>
+        <div class="conv-actions">
+          <a class="btn sig" href="https://litt.ly/contentbot_lab">실전 설계 키트 구매</a>
+          <a class="btn ghost" href="../index.html#editions">구성·가격 보기</a>
+          <a class="btn" href="../trial/index.html">발췌본 읽기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 도구 2: 1회 최대 무게 3대 공식 & 바벨 원판 조합 계산기 -->
+  <section class="tool-sec alt" id="tool-1rm">
+    <div class="wrap">
+      <div class="tool-head">
+        <div>
+          <div class="kicker">도구 02 · 10장 · 11장 · 12장 수식 적용</div>
+          <h2>1회 최대 무게 3대 공식(에플리·브르지키·롬바르디) &amp; 바벨 원판 조합 자동 계산기</h2>
+          <p>직접 1회 한계에 도전하지 않고 준최대 수행 기록(1~12회)으로 1회 최대 무게와 목적별 훈련 중량, 헬스장 표준 원판 한쪽 조합을 계산합니다.</p>
+        </div>
+      </div>
+
+      <div class="tool-panel">
+        <div class="rm-layout">
+          <div>
+            <div class="field-box">
+              <div class="field-title">
+                <label for="rm-weight">수행 무게 (킬로그램)</label>
+                <span class="sub-hint">예: 80킬로그램</span>
+              </div>
+              <div class="num-row">
+                <input type="number" id="rm-weight" class="num-input" min="1" max="500" step="0.5" value="80">
+                <div class="step-btns">
+                  <button type="button" class="step-btn" data-wdelta="-5">-5</button>
+                  <button type="button" class="step-btn" data-wdelta="-2.5">-2.5</button>
+                  <button type="button" class="step-btn" data-wdelta="2.5">+2.5</button>
+                  <button type="button" class="step-btn" data-wdelta="5">+5</button>
+                </div>
+              </div>
+              <div class="step-btns" style="margin-top:8px;">
+                <span style="font-size:12.5px;font-weight:600;color:var(--ink2);margin-right:4px;">빠른 입력:</span>
+                <button type="button" class="btn-mini" data-wset="60">60kg</button>
+                <button type="button" class="btn-mini" data-wset="80">80kg</button>
+                <button type="button" class="btn-mini" data-wset="100">100kg</button>
+                <button type="button" class="btn-mini" data-wset="120">120kg</button>
+              </div>
+            </div>
+
+            <div class="field-box">
+              <div class="field-title">
+                <label for="rm-reps">수행 반복 횟수 (1~12회)</label>
+                <span class="sub-hint">10장 기준 3~8회 구간 최상 정밀도</span>
+              </div>
+              <div class="num-row">
+                <input type="number" id="rm-reps" class="num-input" min="1" max="12" step="1" value="5">
+                <div class="step-btns">
+                  <button type="button" class="step-btn" data-rdelta="-1">-1회</button>
+                  <button type="button" class="step-btn" data-rdelta="1">+1회</button>
+                  <button type="button" class="btn-mini" data-rset="3">3회</button>
+                  <button type="button" class="btn-mini" data-rset="5">5회</button>
+                  <button type="button" class="btn-mini" data-rset="8">8회</button>
+                  <button type="button" class="btn-mini" data-rset="10">10회</button>
+                </div>
+              </div>
+              <input type="range" id="rm-reps-range" class="rep-range" min="1" max="12" step="1" value="5" aria-label="수행 반복 횟수 슬라이더">
+            </div>
+
+            <div class="field-box">
+              <div class="field-title">
+                <span>빈 바 무게 선택</span>
+                <span class="sub-hint">원판 조합 계산 기준</span>
+              </div>
+              <div class="seg-group" id="bar-weight-group" role="radiogroup" aria-label="빈 바 무게 선택">
+                <button type="button" class="seg-btn is-active" data-bar="20" aria-pressed="true">20킬로그램 표준 바</button>
+                <button type="button" class="seg-btn" data-bar="15" aria-pressed="false">15킬로그램 여성용 바</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="rm-cards">
+              <div class="rm-stat is-avg">
+                <div class="s-name">3종 평균 1회 최대 무게</div>
+                <div class="s-val" id="rm-avg">92.4 kg</div>
+                <div class="s-sub">에플리·브르지키·롬바르디 산술 평균</div>
+              </div>
+              <div class="rm-stat">
+                <div class="s-name">에플리 (Epley)</div>
+                <div class="s-val" id="rm-epley">93.3 kg</div>
+                <div class="s-sub">무게 × (1 + 횟수 ÷ 30)</div>
+              </div>
+              <div class="rm-stat">
+                <div class="s-name">브르지키 (Brzycki)</div>
+                <div class="s-val" id="rm-brzycki">90.0 kg</div>
+                <div class="s-sub">무게 × 36 ÷ (37 - 횟수)</div>
+              </div>
+              <div class="rm-stat">
+                <div class="s-name">롬바르디 (Lombardi)</div>
+                <div class="s-val" id="rm-lombardi">94.0 kg</div>
+                <div class="s-sub">무게 × (횟수 ^ 0.10)</div>
+              </div>
+            </div>
+
+            <div class="precision-note" id="rm-precision-note"></div>
+
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>훈련 목적 구간</th>
+                    <th>강도 · 반복 · 여유</th>
+                    <th>이론 목표치</th>
+                    <th>바벨 적재 무게</th>
+                    <th>한쪽 슬리브 원판 조합</th>
+                  </tr>
+                </thead>
+                <tbody id="rm-zones-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-label" style="margin-top:24px;margin-bottom:8px;">
+          <span>한쪽 슬리브 헬스장 표준 원판 적재 도면 (20 · 15 · 10 · 5 · 2.5 · 1.25킬로그램)</span>
+          <span class="sub-hint">1장 규격: 가장 무거운 원판을 바 안쪽 칼라 면부터 꽂아 흔들림(변수 6)을 줄입니다.</span>
+        </div>
+        <div class="plate-zones" id="plate-visuals"></div>
+      </div>
+
+      <div class="conv-box">
+        <div class="conv-text">
+          <div class="kicker">실전 설계 키트 연계 · 자동 중량·볼륨·디로드 계산 엑셀</div>
+          <h3>방금 계산한 내 중량과 대체 동작을 12주 증량·디로드 자동 수식 엑셀과 316쪽 정밀 도판 단행본으로 평생 소장하세요</h3>
+          <p>구글 스프레드시트·엑셀·넘버스에서 작동하는 자동 증량 추적표와 4주 이동평균 디로드 경보 시트가 실전 설계 키트에 바로 포함되어 있습니다.</p>
+        </div>
+        <div class="conv-actions">
+          <a class="btn sig" href="https://litt.ly/contentbot_lab">실전 설계 키트 구매</a>
+          <a class="btn ghost" href="../index.html#editions">구성·가격 보기</a>
+          <a class="btn" href="../trial/index.html">발췌본 읽기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 도구 3: 가용 일수 기반 주간 분할·세트 배분 진단기 -->
+  <section class="tool-sec" id="tool-split">
+    <div class="wrap">
+      <div class="tool-head">
+        <div>
+          <div class="kicker">도구 03 · 14장(운동 순서·분할) · 18장 · 32장(12주 루틴 조립 공식)</div>
+          <h2>가용 일수 기반 주간 분할·세트 배분 진단기</h2>
+          <p>12주 중 10주 이상 실제로 지킬 수 있는 주당 출석 일수와 회복 컨디션을 선택하면 14장·32장 원칙에 따른 권장 분할, 세션별 동작 계열, 주간 목표 세트, 디로드 주기를 즉시 제시합니다.</p>
+        </div>
+      </div>
+
+      <div class="tool-panel">
+        <div class="split-controls">
+          <div class="field-box" style="margin-bottom:0;">
+            <div class="field-title">
+              <span>주당 운동 가능 일수 (90퍼센트 출석 기준)</span>
+              <span class="sub-hint">주 2~5회 선택</span>
+            </div>
+            <div class="days-group" id="split-days-group" role="radiogroup" aria-label="주당 운동 가능 일수">
+              <button type="button" class="split-btn" data-days="2" aria-pressed="false">주 2회</button>
+              <button type="button" class="split-btn is-active" data-days="3" aria-pressed="true">주 3회</button>
+              <button type="button" class="split-btn" data-days="4" aria-pressed="false">주 4회</button>
+              <button type="button" class="split-btn" data-days="5" aria-pressed="false">주 5회</button>
+            </div>
+          </div>
+
+          <div class="field-box" style="margin-bottom:0;">
+            <div class="field-title">
+              <span>회복 컨디션 · 부하 관리 모드</span>
+              <span class="sub-hint">체력·관절·혈압 여건 반영</span>
+            </div>
+            <div class="seg-group" id="split-cond-group" role="radiogroup" aria-label="회복 컨디션 선택">
+              <button type="button" class="split-btn is-active" data-cond="standard" aria-pressed="true">표준 (균형 성장)</button>
+              <button type="button" class="split-btn" data-cond="low" aria-pressed="false">관절·압력 저부하 관리</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="split-result"></div>
+      </div>
+
+      <div class="conv-box">
+        <div class="conv-text">
+          <div class="kicker">실전 설계 키트 연계 · 12주 루틴 설계 시트 4종</div>
+          <h3>방금 계산한 내 중량과 대체 동작을 12주 증량·디로드 자동 수식 엑셀과 316쪽 정밀 도판 단행본으로 평생 소장하세요</h3>
+          <p>주 2회 직장인·주 3회 무분할·주 4회 상하체·저부하 우회 12주 루틴 시트 4종과 전 32장 정식 단행본을 지금 바로 내려받으세요.</p>
+        </div>
+        <div class="conv-actions">
+          <a class="btn sig" href="https://litt.ly/contentbot_lab">실전 설계 키트 구매</a>
+          <a class="btn ghost" href="../index.html#editions">구성·가격 보기</a>
+          <a class="btn" href="../trial/index.html">발췌본 읽기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 페이지 하단 통합 전환 상자 -->
+  <section class="tool-sec alt" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="conv-box dark-bar">
+        <div class="cb-top">
+          <span>숫자와 도면으로 끝내는 헬스 운동학 · 완결 단행본 &amp; 실전 설계 키트</span>
+          <span>결제 즉시 다운로드 · 추가 설치 불필요</span>
+        </div>
+        <div class="cb-inner">
+          <div class="kicker">웹 도구에서 확인한 계산과 진단, 내 루틴 전체로 확장하기</div>
+          <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:12px;">방금 계산한 내 중량과 대체 동작을 12주 증량·디로드 자동 수식 엑셀과 316쪽 정밀 도판 단행본으로 평생 소장하세요</h2>
+          <p style="font-family:var(--serif);font-size:15.5px;line-height:1.72;color:var(--ink2);max-width:60em;margin-bottom:18px;">전 7부 32장 완결 본책(회전축·모멘트암 벡터 도판 64컷 수록)과 휴대폰 열람용 120선 대체 동작 단독 핸드북, 1회 최대 무게·주간 볼륨·디로드 자동 계산 엑셀, 12주 루틴 설계 시트 4종까지 한 번에 소장할 수 있습니다.</p>
+          <div class="conv-actions">
+            <a class="btn sig" href="https://litt.ly/contentbot_lab">실전 설계 키트 바로 구매 (39,000원)</a>
+            <a class="btn ghost" href="../index.html#editions">등급별 구성·가격 자세히 보기</a>
+            <a class="btn" href="../trial/index.html">발췌본 6개 장 먼저 읽기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="disclaimer-band" aria-label="비의료 안내 고지">
+  <div class="wrap">
+    <div class="disclaimer-box">
+      <strong>비의료 안내 고지:</strong> 본 페이지의 부하 변수 진단, 대체 동작 추천, 1회 최대 무게·원판 계산, 주간 분할 안내는 <strong>운동학 교육·설계 참고 도구이며 의학적 진단·처방을 대신하지 않습니다.</strong> 급성 관절 통증, 부종·잠김 현상, 팔다리 저림·방사통·힘 빠짐, 가슴 통증, 어지럼, 시야 이상 또는 조절되지 않는 질환이 있을 때는 즉시 운동을 멈추고 담당 의사·전문의와 먼저 상의하세요.
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div>본 도서와 웹 도구·부록 자료는 운동학·생체역학 교육 및 설계 참고를 목적으로 하며 의학적 진단·처방·치료를 대신하지 않습니다.</div>
+  <div>상호 비비다이노 랩 · 대표 방구석백과사전 · 사업자등록번호 419-06-03479 · 통신판매업 신고번호 2026-서울구로-0723 · 문의 della.kimko@gmail.com</div>
+  <div><a href="../privacy.html">개인정보 처리방침</a></div>
+</div></footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const EXERCISES = [{"name":"백스쿼트(하이바·로우바)","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근·척추기립근","equipment":"바벨","risk_vars":[1,4,5,6],"caution_when":"고혈압이나 허리 디스크, 깊은 무릎 통증이 있을 때 주의","sub1":"벨트 스쿼트 (척추 압박과 요추 전단 변수 5, 6 제거)","sub2":"고블릿 스쿼트 (상체 직립으로 허리 부담 변수 1, 5 감소)","sub3":"레그프레스 (등받이 지지로 척추 변수 5, 균형 부담 제거)","cue":"발바닥 세 지점으로 바닥을 누르며 가슴과 엉덩이가 같이 올라온다."},{"name":"프론트 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근·상부 등","equipment":"바벨","risk_vars":[1,4,6],"caution_when":"손목과 어깨가 뻣뻣하거나 앞무릎 압박감이 클 때 주의","sub1":"케틀벨 프론트 스쿼트 (중립 손목으로 끝 각도 변수 4 완화)","sub2":"고블릿 스쿼트 (손목 꺾임과 흉추 붕괴 변수 4, 6 완화)","sub3":"핵스쿼트 (등판 지지로 상체 유지와 발살바 변수 1, 6 감소)","cue":"팔꿈치를 정면으로 높게 세우고 무릎을 발끝 방향으로 보내며 앉는다."},{"name":"고블릿 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근","equipment":"덤벨","risk_vars":[4,6],"caution_when":"무릎 깊은 굴곡 통증이나 팔꿈치·어깨 피로 시 깊이 조절","sub1":"박스 스쿼트 (앉는 깊이 제한으로 끝 각도 압박 변수 4 차단)","sub2":"스패니시 스쿼트 (정강이 수직 유지로 무릎 전방 압박 감소)","sub3":"레그프레스 (상체 들기 부담 없이 대퇴사두근 하체 자극 유지)","cue":"덤벨을 가슴 앞에 밀착하고 팔꿈치를 허벅지 안쪽으로 내린다."},{"name":"박스 스쿼트","family":"무릎 우세 하체","primary":"대둔근·대퇴사두근·햄스트링","equipment":"바벨","risk_vars":[1,3,5,6],"caution_when":"박스에 주저앉는 반동이나 하강 말미 요추 말림 시 주의","sub1":"고블릿 박스 스쿼트 (가벼운 전방 부하로 척추 변수 1, 5 감소)","sub2":"레그프레스(발 높음) (허리 수직 압박 없이 둔근·하체 부하 유지)","sub3":"스미스머신 스쿼트 (궤적 고정으로 후방 균형·충격 변수 3, 6 제거)","cue":"박스에 살짝 닿기만 하고 힘을 풀지 않은 채 엉덩이로 밀어 올린다."},{"name":"핵스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근","equipment":"머신","risk_vars":[1,4],"caution_when":"앞무릎 연골 통증이 있거나 혈압 상승을 피해야 할 때 주의","sub1":"레그프레스(발 높음) (무릎 굴곡 각도를 줄여 변수 4 압박 완화)","sub2":"스패니시 스쿼트 (정강이 전방 이동을 줄여 앞무릎 부담 감소)","sub3":"벨트 스쿼트 (어깨 패드 압박 없이 가동 범위와 깊이 자유 조절)","cue":"등과 골반을 등판에 단단히 붙인 채 발판을 바닥 아래로 밀어낸다."},{"name":"레그프레스(발 높음·낮음)","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근","equipment":"머신","risk_vars":[1,2,4],"caution_when":"고혈압·안압 주의가 필요하거나 최저점 꼬리뼈가 뜰 때 주의","sub1":"벨트 스쿼트 (수직 직립 자세로 정맥압 변수 2와 요추 말림 제거)","sub2":"싱글레그 프레스 (한쪽 중량 감소로 혈압 급등 변수 1, 2 완화)","sub3":"스텝업 (서서 수행해 두부 압력과 골반 말림 변수 2, 4 제거)","cue":"꼬리뼈가 시트에서 뜨기 직전까지만 내리고 발뒤꿈치로 민다."},{"name":"스미스머신 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근","equipment":"머신","risk_vars":[1,4,5],"caution_when":"직선 궤적에 맞지 않아 허리 꺾임이나 무릎 통증이 날 때 주의","sub1":"핵스쿼트 (등판 지지로 요추 비틀림과 변수 5 부담 제거)","sub2":"고블릿 스쿼트 (자연스러운 무게 이동으로 관절 궤적 자유 확보)","sub3":"벨트 스쿼트 (레일 구속과 척추 상부 압박 변수 5 동시 제거)","cue":"발을 바벨보다 반 보 앞에 두고 상체 각도를 일정하게 유지한다."},{"name":"불가리안 스플릿 스쿼트","family":"런지·단측 하체","primary":"대퇴사두근·대둔근·중둔근","equipment":"덤벨","risk_vars":[4,6],"caution_when":"뒷다리 앞쪽 골반 집힘이나 균형 상실로 흔들릴 때 주의","sub1":"덤벨 스플릿 스쿼트 (양발 지지로 뒷다리 끝 각도 변수 4 완화)","sub2":"리버스 런지 (후방 보폭 조절로 뒷무릎 과신전 압박 감소)","sub3":"싱글레그 프레스 (좌식 지지로 균형·모멘트암 변수 6 완전 제거)","cue":"앞발 전체로 바닥을 누르며 뒤쪽 무릎을 수직 아래로 내린다."},{"name":"워킹 런지","family":"런지·단측 하체","primary":"대퇴사두근·대둔근·중둔근","equipment":"덤벨","risk_vars":[3,4,6,7],"caution_when":"무릎 착지 충격에 예민하거나 골반 좌우 균형이 무너질 때 주의","sub1":"리버스 런지 (앞발 고정으로 착지 충격 변수 3과 전방 쏠림 제거)","sub2":"덤벨 스플릿 스쿼트 (제자리 상하 움직임으로 가속 변수 7 제거)","sub3":"스텝업 (높이 조절로 무릎 전단·착지 충격 변수 3, 4 감소)","cue":"앞발을 너무 길지 않게 내딛고 상체를 세운 채 수직으로 앉는다."},{"name":"리버스 런지","family":"런지·단측 하체","primary":"대둔근·대퇴사두근·중둔근","equipment":"덤벨","risk_vars":[4,6],"caution_when":"뒤로 디딜 때 중심을 잃거나 앞무릎이 안쪽으로 모일 때 주의","sub1":"덤벨 스플릿 스쿼트 (양발 고정으로 보폭 이동 변수 6 제거)","sub2":"스텝업 (박스 지지로 후방 균형 불안 변수 6 부담 완화)","sub3":"싱글레그 프레스 (좌식 지지로 중심 이탈과 낙상 위험 변수 6 제거)","cue":"앞발에 체중을 80퍼센트 실은 채 뒷발은 살짝 짚고 일어난다."},{"name":"스텝업","family":"런지·단측 하체","primary":"대둔근·대퇴사두근","equipment":"덤벨","risk_vars":[3,6,7],"caution_when":"박스 높이가 지나치게 높아 허리가 굽거나 반동으로 오를 때 주의","sub1":"리버스 런지 (낮은 지면에서 수직 하강해 반동 변수 7 감소)","sub2":"덤벨 스플릿 스쿼트 (양발 바닥 지지로 균형 변수 6 부담 완화)","sub3":"싱글레그 프레스 (박스 높이 조절 없이 편측 하체 자극 집중)","cue":"뒷발로 바닥을 차지 말고 박스 위 앞발 뒤꿈치로만 몸을 올린다."},{"name":"시시 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근","equipment":"맨몸","risk_vars":[4,6],"caution_when":"앞무릎 힘줄 통증이나 반월상 연골 불편감이 있을 때 회피","sub1":"스패니시 스쿼트 (정강이 고정으로 사두근 자극 유지·변수 6 감소)","sub2":"레그익스텐션 (상체 균형 부담 없이 가동 범위 조절로 변수 4 회피)","sub3":"월싯(벽 스쿼트 버티기) (정적 수축으로 무릎 전단·끝 각도 완화)","cue":"기둥을 가볍게 잡고 엉덩이와 어깨를 일직선으로 유지하며 기운다."},{"name":"스패니시 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근","equipment":"케틀벨·기타","risk_vars":[4],"caution_when":"무릎 뒤 오금 밴드 압박이나 깊은 굴곡 시 불편감이 클 때 조절","sub1":"월싯(벽 스쿼트 버티기) (오금 밴드 압박 없이 정적 사두근 부하 유지)","sub2":"레그익스텐션 (통증 없는 각도 구간만 설정해 무릎 압박 관리)","sub3":"고블릿 스쿼트 (밴드 없이 자연스러운 무릎·고관절 협응 훈련)","cue":"정강이를 수직으로 세운 채 엉덩이를 뒤로 빼며 버티듯 앉는다."},{"name":"월싯(벽 스쿼트 버티기)","family":"무릎 우세 하체","primary":"대퇴사두근","equipment":"맨몸","risk_vars":[1,4],"caution_when":"혈압 관리 중 숨을 오래 참거나 무릎 90도 이하 각도가 아플 때","sub1":"레그익스텐션 (등척성 혈압 상승 변수 1 없이 동적 수축 유지)","sub2":"스패니시 스쿼트 (벽 마찰 없이 원하는 깊이에서 리듬 있게 반복)","sub3":"슬레드 백워드 드래그 (혈압 부담 낮추며 앞무릎 근지구력 강화)","cue":"허리를 벽에 붙이고 숨을 길게 내쉬며 발바닥 전체로 바닥을 민다."},{"name":"레그익스텐션","family":"무릎 우세 하체","primary":"대퇴사두근","equipment":"머신","risk_vars":[4,7],"caution_when":"무릎 완전 폄 끝에서 슬개골 압박감이나 반동 통증이 날 때 주의","sub1":"스패니시 스쿼트 (닫힌 사슬 지지와 등척 부하로 끝 각도 압박 완화)","sub2":"월싯(벽 스쿼트 버티기) (관절 마찰 이동 없이 안전한 사두근 자극)","sub3":"슬레드 백워드 드래그 (단축성 위주 부하로 무릎 연골 자극 최소화)","cue":"손잡이로 골반을 시트에 고정하고 반동 없이 무릎을 부드럽게 편다."},{"name":"피스톨 스쿼트","family":"런지·단측 하체","primary":"대퇴사두근·대둔근·중둔근","equipment":"맨몸","risk_vars":[4,5,6],"caution_when":"발목 가동성 부족으로 뒤꿈치가 뜨거나 허리가 둥글게 말릴 때","sub1":"불가리안 스플릿 스쿼트 (뒷발 지지로 요추 말림 변수 5, 6 제거)","sub2":"스텝업 (발목 끝 각도 요구 변수 4를 낮춰 단측 하체 근력 유지)","sub3":"싱글레그 프레스 (균형·유연성 변수 4, 5, 6 없이 고중량 단측 자극)","cue":"든 다리를 앞으로 뻗어 균형을 잡고 엉덩이를 뒤로 낮춰 천천히 앉는다."},{"name":"점프 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근·비복근","equipment":"맨몸","risk_vars":[3,7],"caution_when":"무릎·발목·허리 충격에 민감하거나 과체중으로 착지 부하가 클 때","sub1":"슬레드 푸시(썰매 밀기) (착지 충격 변수 3 없이 폭발적 신전 훈련)","sub2":"고블릿 스쿼트 (점프 충격 변수 3, 7을 끄고 부드러운 가동 범위 유지)","sub3":"박스 스쿼트 (통제된 하강과 폭발적 기립으로 착지 충격 변수 3 제거)","cue":"가볍게 뛰어오른 뒤 발앞꿈치부터 무릎을 굽히며 소리 없이 착지한다."},{"name":"케틀벨 프론트 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근·코어","equipment":"케틀벨·기타","risk_vars":[1,4,6],"caution_when":"전완근·어깨 앞쪽 압박이 크거나 복압 유지 중 숨이 찰 때 주의","sub1":"고블릿 스쿼트 (손잡이 파지 단순화로 전완·어깨 부담 변수 4 감소)","sub2":"랜드마인 스쿼트 (기구 궤적 지지로 흉추 붕괴와 변수 6 감소)","sub3":"벨트 스쿼트 (상체·코어 피로 변수 1, 6 없이 하체 자극만 집중)","cue":"양 주먹을 턱 아래에 모으고 팔꿈치를 몸통에 붙여 수직으로 앉는다."},{"name":"덤벨 스플릿 스쿼트","family":"런지·단측 하체","primary":"대퇴사두근·대둔근","equipment":"덤벨","risk_vars":[4,6],"caution_when":"보폭이 좁아 흔들리거나 앞무릎이 발끝보다 과하게 앞으로 나갈 때","sub1":"싱글레그 프레스 (좌식 지지로 단측 균형 부담 변수 6 완전 제거)","sub2":"스텝업 (뒷무릎 과신전 압박 변수 4를 줄이고 둔근 수축 강화)","sub3":"스패니시 스쿼트 (양발 지지로 균형 불안 없이 대퇴사두근 집중)","cue":"두 발 너비를 골반 넓이로 벌려 안정감을 확보하고 수직 하강한다."},{"name":"벨트 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근","equipment":"머신","risk_vars":[4],"caution_when":"골반 벨트 압박감이 불편하거나 최저점 무릎 굴곡 통증이 날 때 조절","sub1":"고블릿 스쿼트 (벨트 압박 없이 맨몸에 가까운 자연 스쿼트 유지)","sub2":"핵스쿼트 (등판 지지로 체인 흔들림 없이 안정적인 무릎 우세 자극)","sub3":"스패니시 스쿼트 (별도 머신 없이 앞무릎 부담을 낮추며 사두근 자극)","cue":"골반 아래에 벨트를 걸고 상체를 세운 채 손잡이를 가볍게 잡는다."},{"name":"랜드마인 스쿼트","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근·코어","equipment":"바벨","risk_vars":[4,6],"caution_when":"손목·어깨 앞쪽이 집히거나 바벨 원호 궤적에 상체가 쏠릴 때","sub1":"고블릿 스쿼트 (원호 궤적 구속 없이 몸통 가까이 중량 유지)","sub2":"벨트 스쿼트 (상체 들기 부담과 앞쏠림 변수 6을 완전히 제거)","sub3":"스미스머신 스쿼트 (손목 지지 없이 상체 직립 스쿼트 궤적 유지)","cue":"바벨 끝을 가슴 앞에 대고 호를 따라 몸을 살짝 기대며 내려간다."},{"name":"사이드 런지","family":"런지·단측 하체","primary":"대퇴사두근·대둔근·내전근","equipment":"덤벨","risk_vars":[3,4,6],"caution_when":"사타구니 내전근 당김이나 측면 착지 시 무릎 흔들림이 있을 때","sub1":"덤벨 스플릿 스쿼트 (측면 착지 변수 3과 내전근 신장 변수 4 제거)","sub2":"리버스 런지 (시상면 움직임으로 무릎 내외측 비틀림 부담 완화)","sub3":"싱글레그 프레스 (발 위치를 넓혀 집힘 없이 내전근·둔근 자극 유지)","cue":"발끝을 정면으로 두고 엉덩이를 뒤로 빼며 디딘 발 쪽으로 앉는다."},{"name":"커트시 런지","family":"런지·단측 하체","primary":"대둔근·중둔근·대퇴사두근","equipment":"덤벨","risk_vars":[4,5,6],"caution_when":"고관절 바깥 집힘이나 무릎 내외측 인대에 비틀림이 느껴질 때","sub1":"리버스 런지 (다리 교차를 없애 무릎·고관절 비틀림 변수 4, 5 제거)","sub2":"스텝업 (골반 수평 정렬을 지키며 중둔근·대둔근 단측 자극 유지)","sub3":"불가리안 스플릿 스쿼트 (시상면 궤적으로 안전하게 둔근 외측 자극)","cue":"앞무릎이 안쪽으로 쓰러지지 않게 정면을 고정하고 뒷발만 교차한다."},{"name":"싱글레그 프레스","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근","equipment":"머신","risk_vars":[1,2,4],"caution_when":"혈압·안압 관리가 필요하거나 하강 시 골반이 한쪽으로 틀어질 때","sub1":"덤벨 스플릿 스쿼트 (수직 직립 자세로 정맥압 변수 2와 골반 말림 제거)","sub2":"스텝업 (앉는 압박 변수 2 없이 단측 대퇴사두근·둔근 근력 강화)","sub3":"벨트 스쿼트 (직립 체위에서 양다리 균형 있게 하체 고부하 유지)","cue":"양쪽 골반을 시트에 수평으로 고정한 뒤 한 발 뒤꿈치로 밀어낸다."},{"name":"슬레드 푸시(썰매 밀기)","family":"무릎 우세 하체","primary":"대퇴사두근·대둔근·비복근","equipment":"케틀벨·기타","risk_vars":[1,6],"caution_when":"상체를 과도하게 숙여 허리가 꺾이거나 호흡을 오래 참을 때 주의","sub1":"벨트 스쿼트 (전진 공간 없이 동일한 대퇴사두근·둔근 수직 부하 유지)","sub2":"스텝업 (단측 추진 움직임으로 무릎 충격 없이 하체 근력 유지)","sub3":"월싯(벽 스쿼트 버티기) (도구 없이 대퇴사두근 지구력과 지지 강화)","cue":"팔을 뻗어 상체를 45도 기울이고 발앞꿈치로 지면을 뒤로 밀어낸다."},{"name":"슬레드 백워드 드래그","family":"무릎 우세 하체","primary":"대퇴사두근","equipment":"케틀벨·기타","risk_vars":[],"caution_when":"뒷걸음질 중 주변 장애물 걸림이나 과도한 호흡 참기만 유의","sub1":"월싯(벽 스쿼트 버티기) (썰매 없이 앞무릎 충격 없는 사두근 자극 유지)","sub2":"스패니시 스쿼트 (좁은 공간에서 무릎 전단력 낮추며 사두근 강화)","sub3":"레그익스텐션 (통증 없는 가벼운 무게로 무릎 주변 근력 보강)","cue":"가슴을 세우고 발끝부터 디디며 무릎을 끝까지 펴고 뒤로 걷는다."},{"name":"스탠딩 카프레이즈","family":"종아리·발목 단관절","primary":"비복근·가자미근","equipment":"머신","risk_vars":[4,7],"caution_when":"아킬레스건 뻣뻣함이나 발바닥 족저근막 불편감이 심할 때 주의","sub1":"시티드 카프레이즈 (무릎 굴곡 자세로 비복근 장력을 낮춰 건 압박 완화)","sub2":"레그프레스 카프레이즈 (어깨 수직 압박 없이 발목 가동 범위 조절)","sub3":"등척성 한발 까치발 버티기 (반동 가속 변수 7을 끄고 힘줄 적응 유도)","cue":"최저점에서 1초 멈춰 반동을 없애고 엄지발가락 뿌리로 밀어 올린다."},{"name":"시티드 카프레이즈","family":"종아리·발목 단관절","primary":"가자미근","equipment":"머신","risk_vars":[4],"caution_when":"발목 앞쪽 집힘이나 아킬레스건 예민함이 올라올 때 가동 범위 조절","sub1":"스탠딩 카프레이즈 (무릎을 펴 비복근까지 함께 고르게 동원)","sub2":"레그프레스 카프레이즈 (무릎 패드 압박 없이 발목 신전 수축 유지)","sub3":"등척성 까치발 버티기 (끝 각도 신전 없이 안전한 종아리 근지구력 강화)","cue":"무릎 패드에 허벅지를 고정하고 뒤꿈치를 수직 위로 끝까지 올린다."},{"name":"당나귀 카프레이즈","family":"종아리·발목 단관절","primary":"비복근·가자미근","equipment":"머신","risk_vars":[2,4,5],"caution_when":"허리 굴곡 불편감이나 두부 압력 상승을 피해야 할 때 주의","sub1":"스탠딩 카프레이즈 (상체를 세워 머리 역전 변수 2와 요추 변수 5 제거)","sub2":"레그프레스 카프레이즈 (등받이 지지로 허리 부담 없이 비복근 자극)","sub3":"시티드 카프레이즈 (상체 숙임 없이 안전하게 하퇴 근력 유지)","cue":"허리를 둥글게 말지 말고 고관절만 접은 채 뒤꿈치를 길게 내린다."},{"name":"티비알리스 레이즈","family":"종아리·발목 단관절","primary":"전경골근","equipment":"맨몸","risk_vars":[],"caution_when":"발목 앞쪽 힘줄 마찰감이 올라올 때는 횟수와 각도를 줄여 조절","sub1":"밴드 발등 당기기 (벽 기대기 없이 앉아서 전경골근 저항 정밀 조절)","sub2":"시티드 티비알리스 머신 (머신 패드 지지로 좌우 균형 맞춰 강화)","sub3":"뒤꿈치 걷기 (별도 기구 없이 보행 중 전경골근 기능적 수축 유지)","cue":"엉덩이를 벽에 대고 무릎을 편 채 발끝을 정강이 쪽으로 당긴다."},{"name":"컨벤셔널 데드리프트","family":"고관절 경첩","primary":"대둔근·햄스트링·척추기립근","equipment":"바벨","risk_vars":[1,4,5,6],"caution_when":"허리 디스크 불편, 고혈압, 햄스트링 유연성 부족 시 주의","sub1":"트랩바(헥스바) 데드리프트 (모멘트암 변수 6과 허리 전단력 변수 5 축소)","sub2":"루마니안 데드리프트 (바닥 출발 끝 각도 압박 변수 4 제거)","sub3":"백 익스텐션(45도) (척추 수직 압박과 숨 참기 변수 1 완화)","cue":"정강이를 바에 붙이고 발바닥으로 바닥을 밀며 일어난다."},{"name":"스모 데드리프트","family":"고관절 경첩","primary":"대둔근·내전근·대퇴사두근","equipment":"바벨","risk_vars":[1,4,5],"caution_when":"고관절 전방 집힘, 내전근 긴장, 고혈압이 있을 때 주의","sub1":"트랩바(헥스바) 데드리프트 (고관절 외회전 끝 각도 변수 4 제거)","sub2":"랙풀(블록 풀) (출발 높이를 올려 고관절 끝 각도 변수 4 축소)","sub3":"바벨 힙 스러스트 (척추 수직 압박과 내전근 끝 각도 부담 해소)","cue":"무릎을 발끝 방향으로 벌린 채 골반을 바벨 쪽으로 당긴다."},{"name":"트랩바(헥스바) 데드리프트","family":"고관절 경첩","primary":"대둔근·대퇴사두근·햄스트링","equipment":"바벨","risk_vars":[1,5],"caution_when":"고중량 복압 상승에 민감한 고혈압이나 급성 요통 시 주의","sub1":"랙풀(블록 풀) (높은 출발 위치로 고관절 굴곡 각도와 변수 5 완화)","sub2":"루마니안 데드리프트 (중량을 낮춰 숨 참기 변수 1 압박 해소)","sub3":"머신·덤벨 힙 스러스트 (척추 수직 압박 없이 대둔근 부하 유지)","cue":"손잡이 중앙을 쥐고 가슴을 세운 채 지면을 수직으로 누른다."},{"name":"루마니안 데드리프트","family":"고관절 경첩","primary":"햄스트링·대둔근·척추기립근","equipment":"바벨","risk_vars":[5,6],"caution_when":"요추 굴곡 통증이나 햄스트링 근위부 힘줄 불편 시 주의","sub1":"케이블 풀스루 (척추 수직 압박과 무게 거리 변수 6 제거)","sub2":"트랩바(헥스바) 데드리프트 (양옆 무게 배분으로 변수 6 완화)","sub3":"시티드 레그컬 (허리 개입 없이 햄스트링 신장성 자극 유지)","cue":"무릎 각도를 살짝 굽힌 채 엉덩이를 뒤로 수평 이동한다."},{"name":"스티프레그 데드리프트","family":"고관절 경첩","primary":"햄스트링·대둔근·척추기립근","equipment":"바벨","risk_vars":[4,5,6],"caution_when":"햄스트링 좌골 부착부 통증이나 허리 굽힘 불편 시 회피","sub1":"루마니안 데드리프트 (무릎을 살짝 굽혀 끝 각도 변수 4 완화)","sub2":"백 익스텐션(45도) (바닥 도달 없이 후면 사슬 부하 유지)","sub3":"라잉 레그컬 (고관절 굴곡을 줄여 좌골 힘줄 마찰 변수 4 회피)","cue":"무릎을 잠그지 말고 정강이 앞에 바벨을 스치듯 내린다."},{"name":"랙풀(블록 풀)","family":"고관절 경첩","primary":"대둔근·척추기립근·승모근","equipment":"바벨","risk_vars":[1,5,6],"caution_when":"고혈압이나 요추 후관절 압박감이 큰 사람은 고중량 주의","sub1":"루마니안 데드리프트 (중량 과적을 줄여 숨 참기 변수 1 완화)","sub2":"케이블 풀스루 (수평 저항으로 척추 축성 압박과 변수 5 제거)","sub3":"바벨 힙 스러스트 (등 상부 피로 없이 둔근 고관절 신전 강화)","cue":"허리를 꺾지 말고 엉덩이를 앞으로 밀어 바벨을 잠근다."},{"name":"싱글레그 루마니안 데드리프트","family":"고관절 경첩","primary":"햄스트링·대둔근·중둔근","equipment":"덤벨","risk_vars":[5,6],"caution_when":"발목 불안정, 균형 감각 저하, 골반 비틀림 통증 시 주의","sub1":"킥스탠드 데드리프트 (뒷발 지지로 요추 비틀림 변수 5 즉시 차단)","sub2":"루마니안 데드리프트 (양발 대칭 지지로 균형 이탈 변수 5·6 제거)","sub3":"싱글레그 글루트 브리지 (누운 자세로 균형 부담 없이 편측 둔근 자극)","cue":"들린 다리 발끝을 바닥 쪽으로 유지해 골반 회전을 막는다."},{"name":"킥스탠드 데드리프트","family":"고관절 경첩","primary":"대둔근·햄스트링·중둔근","equipment":"덤벨","risk_vars":[5,6],"caution_when":"뒷발 앞꿈치 쥐 남이나 허리 회전 비틀림이 생길 때 주의","sub1":"루마니안 데드리프트 (양발 대칭 지지로 비틀림 변수 5 제거)","sub2":"케이블 풀스루 (모멘트암 변수 6을 줄여 안정적 경첩 수행)","sub3":"싱글레그 글루트 브리지 (서 있는 척추 피로 없이 편측 둔근 집중)","cue":"체중 80퍼센트을 앞발 뒤꿈치에 싣고 뒷발은 균형만 잡는다."},{"name":"스내치 그립 데드리프트","family":"고관절 경첩","primary":"대둔근·햄스트링·상부 등","equipment":"바벨","risk_vars":[1,4,5,6],"caution_when":"허리 유연성 부족, 고관절 집힘, 손목·어깨 긴장 시 회피","sub1":"컨벤셔널 데드리프트 (그립 폭을 좁혀 깊은 굴곡 변수 4 완화)","sub2":"트랩바(헥스바) 데드리프트 (상체를 세워 허리 전단력 변수 5·6 축소)","sub3":"루마니안 데드리프트 (바닥 출발 구간을 없애 끝 각도 변수 4 제거)","cue":"넓은 그립만큼 엉덩이를 낮추고 광배근으로 바를 당겨 붙인다."},{"name":"굿모닝","family":"고관절 경첩","primary":"햄스트링·척추기립근·대둔근","equipment":"바벨","risk_vars":[4,5,6],"caution_when":"요추 디스크 증상, 목·어깨 뻣뻣함, 급성 허리 통증 시 회피","sub1":"루마니안 데드리프트 (바벨을 손에 내려 모멘트암 변수 6 감소)","sub2":"백 익스텐션(45도) (바벨 경추·어깨 압박 변수 4·6 동시 제거)","sub3":"케이블 풀스루 (수평 당기기로 척추 수직·전단 부하 차단)","cue":"바벨을 견갑 위에 고정하고 엉덩이를 뒤로 접어 상체를 숙인다."},{"name":"백 익스텐션(45도)","family":"고관절 경첩","primary":"대둔근·척추기립근·햄스트링","equipment":"머신","risk_vars":[2,4,5],"caution_when":"안압·혈압 상승이 민감하거나 허리 과신전 통증이 있을 때 주의","sub1":"케이블 풀스루 (머리 역전 변수 2와 허리 과신전 변수 4 제거)","sub2":"글루트 브리지 (머리 높이 역전 없이 둔근 고관절 신전 유지)","sub3":"리버스 하이퍼익스텐션 (상체 고정으로 요추 전단·과신전 완화)","cue":"허리를 뒤로 꺾지 말고 골반으로 패드를 누르며 올라온다."},{"name":"리버스 하이퍼익스텐션","family":"고관절 경첩","primary":"대둔근·햄스트링·척추기립근","equipment":"머신","risk_vars":[4,7],"caution_when":"급하게 다리를 차올릴 때 허리 꺾임과 과신전 통증이 오면 주의","sub1":"글루트 브리지 (반동 가속 변수 7과 요추 과신전 변수 4 제거)","sub2":"케이블 킥백 (저항 속도를 제어해 관성 변수 7 부담 차단)","sub3":"백 익스텐션(45도) (고정 발판에서 느린 고관절 경첩 수행)","cue":"반동으로 다리를 차올리지 말고 둔근 힘으로 수평까지만 든다."},{"name":"케이블 풀스루","family":"고관절 경첩","primary":"대둔근·햄스트링","equipment":"케이블","risk_vars":[4,5],"caution_when":"고중량 케이블에 끌려 뒤로 넘어지거나 허리가 말릴 때 주의","sub1":"루마니안 데드리프트 (뒤쪽 당김 없이 정지 균형 경첩 유지)","sub2":"글루트 브리지 (지면에 등을 대고 요추 굴곡 변수 5 완전 제거)","sub3":"머신·덤벨 힙 스러스트 (균형 부담 없이 둔근 고관절 신전 강화)","cue":"팔을 당기지 말고 로프에 끌려가듯 엉덩이를 뒤로 접는다."},{"name":"케틀벨 스윙","family":"고관절 경첩","primary":"대둔근·햄스트링·코어","equipment":"케틀벨·기타","risk_vars":[5,6,7],"caution_when":"급성 요통, 힘줄염, 가속 반동 제어가 어려운 초보자는 주의","sub1":"케이블 풀스루 (빠른 가속 변수 7을 끄고 일정 장력 경첩 수행)","sub2":"루마니안 데드리프트 (관성 반동 없이 통제된 둔근 자극)","sub3":"글루트 브리지 (원심 모멘트암 변수 6과 허리 전단력 제거)","cue":"어깨로 들지 말고 골반을 빠르게 펴는 탄성으로 띄운다."},{"name":"바벨 힙 스러스트","family":"고관절 신전·둔근","primary":"대둔근·햄스트링","equipment":"바벨","risk_vars":[1,2,4],"caution_when":"고혈압·안압 주의자, 허리 과신전 통증, 치골 압박 불편 시 주의","sub1":"케이블 킥백 (수평 와위 변수 2와 숨 참기 변수 1 동시 제거)","sub2":"머신·덤벨 힙 스러스트 (중량 부담을 낮춰 변수 1 압박 완화)","sub3":"글루트 브리지 (짧은 지렛대 가동으로 요추 과신전 변수 4 감소)","cue":"턱을 당기고 갈비뼈를 내린 채 골반을 천장으로 수직 민다."},{"name":"머신·덤벨 힙 스러스트","family":"고관절 신전·둔근","primary":"대둔근·햄스트링","equipment":"머신","risk_vars":[2,4],"caution_when":"안압 상승 우려가 크거나 엉덩이 완전 신전 시 허리 뻐근할 때 주의","sub1":"케이블 풀스루 (서 있는 자세로 수평 와위 정맥압 변수 2 제거)","sub2":"글루트 브리지 (가벼운 저항으로 허리 과신전 변수 4 억제)","sub3":"프로그 펌프 (무릎 외회전으로 허리 개입 없이 둔근 수축 집중)","cue":"정강이가 수직이 되는 위치에 발을 두고 뒤꿈치로 지면을 민다."},{"name":"글루트 브리지","family":"고관절 신전·둔근","primary":"대둔근·햄스트링","equipment":"맨몸","risk_vars":[],"caution_when":"허리를 과하게 꺾어 올리거나 햄스트링에 쥐가 날 때 주의","sub1":"프로그 펌프 (햄스트링 개입을 줄여 대둔근 단축 수축 집중)","sub2":"싱글레그 글루트 브리지 (중량 없이 편측 둔근 자극 강도 상향)","sub3":"케이블 킥백 (바닥 와위 자세가 불편할 때 서서 둔근 신전)","cue":"허리가 뜨기 전에 멈추고 엉덩이 근육을 쥐어짜며 들어 올린다."},{"name":"싱글레그 글루트 브리지","family":"고관절 신전·둔근","primary":"대둔근·중둔근·햄스트링","equipment":"맨몸","risk_vars":[5],"caution_when":"골반이 한쪽으로 처져 허리 회전 비틀림이나 쥐 남이 올 때 주의","sub1":"글루트 브리지 (양발 지지로 골반 기울임과 비틀림 변수 5 제거)","sub2":"프로그 펌프 (양측 균등 지지로 좌우 편차와 허리 긴장 차단)","sub3":"케이블 킥백 (상체 지지 상태에서 편측 둔근 신전 궤적 유지)","cue":"반대쪽 무릎을 가슴 쪽으로 당겨 골반 높이를 수평으로 맞춘다."},{"name":"프로그 펌프","family":"고관절 신전·둔근","primary":"대둔근·외회전근","equipment":"맨몸","risk_vars":[],"caution_when":"고관절 내측 사타구니가 과도하게 당기거나 서혜부 집힘 시 주의","sub1":"글루트 브리지 (무릎을 모아 고관절 외회전 사타구니 긴장 완화)","sub2":"클램쉘 (누운 자세에서 부담 없이 둔근 외회전 자극 유지)","sub3":"머신·덤벨 힙 스러스트 (전방 굽힘 불편 없이 수직 신전 강도 보강)","cue":"발바닥을 마주 붙인 채 무릎을 바깥으로 열고 엉덩이만 조인다."},{"name":"라잉 레그컬","family":"둔근·햄스트링 단관절","primary":"햄스트링","equipment":"머신","risk_vars":[2,4],"caution_when":"엎드린 자세 복압·안압 불편, 무릎 뒤 힘줄 찌릿함 시 주의","sub1":"시티드 레그컬 (앉은 자세로 엎드린 수평 압박 변수 2 제거)","sub2":"짐볼 레그컬 (기구 끝 각도 고정 없이 자연스러운 무릎 굴곡)","sub3":"루마니안 데드리프트 (서서 고관절 경첩으로 햄스트링 강화)","cue":"골반을 패드에 지그시 누른 채 엉덩이가 들리지 않게 굽힌다."},{"name":"시티드 레그컬","family":"둔근·햄스트링 단관절","primary":"햄스트링","equipment":"머신","risk_vars":[4],"caution_when":"좌골 부위 햄스트링 부착부 통증이나 무릎 관절 뻐근함 시 주의","sub1":"라잉 레그컬 (고관절을 펴서 좌골 힘줄 최대 신장 변수 4 완화)","sub2":"짐볼 레그컬 (체중 기반 저부하로 무릎 끝 각도 압박 축소)","sub3":"백 익스텐션(45도) (무릎 굴곡 부하 없이 햄스트링 근위부 단련)","cue":"무릎 회전축을 머신 축에 맞추고 허벅지 패드를 단단히 잠근다."},{"name":"노르딕 햄스트링 컬","family":"둔근·햄스트링 단관절","primary":"햄스트링","equipment":"맨몸","risk_vars":[4,6,7],"caution_when":"햄스트링 근육 파열 이력, 무릎 앞 슬개건 불편, 초보자 회피","sub1":"시티드 레그컬 (급격한 하강 가속 변수 7과 변수 6 부담 제거)","sub2":"라잉 레그컬 (중량 조절로 무릎 끝 각도 신장 부하 변수 4 완화)","sub3":"짐볼 레그컬 (양팔 지지로 원심 하중과 추락 가속 변수 7 해소)","cue":"엉덩이가 접히지 않게 일자를 유지하며 끝까지 천천히 버틴다."},{"name":"짐볼 레그컬","family":"둔근·햄스트링 단관절","primary":"햄스트링·대둔근·코어","equipment":"케틀벨·기타","risk_vars":[5],"caution_when":"공 위에서 균형을 잃어 허리가 꺾이거나 햄스트링 쥐 남 시 주의","sub1":"글루트 브리지 (공의 불안정성을 제거해 요추 비틀림 변수 5 차단)","sub2":"시티드 레그컬 (등받이 고정으로 균형 부담 없이 햄스트링 집중)","sub3":"라잉 레그컬 (발 고정 패드로 종아리 경련과 좌우 흔들림 해소)","cue":"엉덩이를 든 상태를 유지한 채 발뒤꿈치로 공을 당겨온다."},{"name":"힙 어브덕션 머신","family":"둔근·햄스트링 단관절","primary":"중둔근·대둔근·소둔근","equipment":"머신","risk_vars":[4,7],"caution_when":"대전자 부위 고관절 옆면 집힘이나 외측 엉덩이 찌릿함 시 주의","sub1":"몬스터 워크(밴드 외전 보행) (기구 끝 각도 고정 압박 변수 4 제거)","sub2":"클램쉘 (고정 중량 없이 관절 가동 범위를 스스로 제한 수행)","sub3":"케이블 힙 어브덕션 (서 있는 중립 고관절 각도에서 외전 부하 유지)","cue":"반동으로 패드를 차내지 말고 무릎 바깥면으로 지긋이 민다."},{"name":"옆으로 누워 다리 벌리기(사이드 라잉 힙 어브덕션)","family":"둔근·햄스트링 단관절","primary":"중둔근·소둔근","equipment":"맨몸","risk_vars":[4],"caution_when":"대퇴근막장근이 뭉치거나 옆으로 누울 때 고관절 뼈 배김 시 주의","sub1":"클램쉘 (무릎을 굽혀 대퇴근막장근 개입과 변수 4 부담 완화)","sub2":"케이블 힙 어브덕션 (바닥 옆 뼈 눌림 없이 서서 중둔근 강화)","sub3":"몬스터 워크(밴드 외전 보행) (체중 지지 상태에서 기능적 중둔근 단련)","cue":"다리를 높이 들지 말고 뒤꿈치를 뒤쪽 사선으로 밀어 올린다."},{"name":"클램쉘","family":"둔근·햄스트링 단관절","primary":"중둔근·대둔근·심부 외회전근","equipment":"맨몸","risk_vars":[],"caution_when":"상체와 골반이 뒤로 돌아가며 허리만 비틀릴 때 가동 범위 축소","sub1":"몬스터 워크(밴드 외전 보행) (옆 뼈 눌림 없이 서서 외전근 강화)","sub2":"힙 어브덕션 머신 (부하 정체 시 좌식 머신으로 저항 강도 상향)","sub3":"프로그 펌프 (바로 누워 양측 둔근 외회전과 신전 동시 자극)","cue":"뒤꿈치를 붙이고 골반이 뒤로 넘어가지 않는 범위만 연다."},{"name":"몬스터 워크(밴드 외전 보행)","family":"둔근·햄스트링 단관절","primary":"중둔근·대둔근","equipment":"케틀벨·기타","risk_vars":[4],"caution_when":"앞무릎 슬개골 불편이나 발목 외측 염좌 직후에는 보폭 축소","sub1":"클램쉘 (체중 지지 무릎 굴곡 변수 4 없이 중둔근 활성화)","sub2":"케이블 힙 어브덕션 (무릎 굽힘 없이 서서 순수 외전 저항 유지)","sub3":"힙 어브덕션 머신 (발목·무릎 안정성 부담 없이 중량 조절 수행)","cue":"무릎이 안쪽으로 모이지 않게 발끝과 무릎 선을 맞춰 걷는다."},{"name":"케이블 힙 어브덕션","family":"둔근·햄스트링 단관절","primary":"중둔근·소둔근","equipment":"케이블","risk_vars":[5],"caution_when":"디딤발 고관절 피로가 크거나 허리가 옆으로 꺾여 흔들릴 때 주의","sub1":"힙 어브덕션 머신 (앉은 자세로 지지 다리 피로와 변수 5 제거)","sub2":"옆으로 누워 다리 벌리기(사이드 라잉 힙 어브덕션) (체중 지지 균형 부담 없이 외전 수행)","sub3":"클램쉘 (가장 낮은 관절 부하로 중둔근 수축 감각 회복)","cue":"상체를 옆으로 기울이지 말고 디딤발 엉덩이로 바닥을 누른다."},{"name":"케이블 킥백","family":"둔근·햄스트링 단관절","primary":"대둔근","equipment":"케이블","risk_vars":[4,5],"caution_when":"뒤로 찰 때 허리가 꺾이거나 골반이 한쪽으로 돌아갈 때 주의","sub1":"글루트 브리지 (바닥 지지로 요추 과신전과 비틀림 변수 4·5 차단)","sub2":"머신·덤벨 힙 스러스트 (등받이 지지 상태에서 양측 균등 둔근 수축)","sub3":"케이블 풀스루 (양발 지지 경첩으로 편측 균형 피로 해소)","cue":"허리를 젖히지 말고 다리를 뒤로 살짝만 뻗어 대둔근을 조인다."},{"name":"힙 에어플레인","family":"코어·안정화","primary":"중둔근·대둔근·고관절 외회전근","equipment":"맨몸","risk_vars":[4,5],"caution_when":"고관절 전방 집힘, 어지럼증, 편측 균형 상실로 허리 꺾일 때 주의","sub1":"클램쉘 (균형과 체중 부하 없이 안전하게 고관절 외회전 단련)","sub2":"킥스탠드 데드리프트 (뒷발 지지로 균형 불안정과 변수 5 제거)","sub3":"싱글레그 글루트 브리지 (누운 자세에서 안전하게 편측 골반 안정화)","cue":"손으로 기둥을 짚고 디딤발 고관절을 축으로 골반만 돌린다."},{"name":"플랫 바벨 벤치프레스","family":"수평 밀기","primary":"대흉근·전면 삼각근·상완삼두근","equipment":"바벨","risk_vars":[1,2,4,6,7],"caution_when":"앞어깨 집힘이나 손목 젖힘, 혈압과 안압 상승 관리가 필요할 때 주의","sub1":"중립 그립 덤벨 프레스 (어깨 외전 각도와 손목 신전 변수 4 동시 완화)","sub2":"좌식 체스트프레스 머신 (와위 정맥압 변수 2와 균형 이탈 변수 6 제거)","sub3":"플로어프레스(바벨·덤벨) (하단 과신전 변수 4와 반동 변수 7 차단)","cue":"견갑골을 패드에 고정하고 팔꿈치를 옆구리 45도 각도로 내린다."},{"name":"인클라인 바벨 벤치프레스","family":"수평 밀기","primary":"대흉근 상부·전면 삼각근·상완삼두근","equipment":"바벨","risk_vars":[1,4,6,7],"caution_when":"앞어깨 충돌감이나 쇄골 끝 압박, 손목 과신전 불편감이 있을 때 주의","sub1":"인클라인 덤벨 프레스 (견갑면 30도 궤적으로 끝 각도 변수 4 완화)","sub2":"좌식 체스트프레스 머신 (궤적 흔들림 변수 6과 과부하 이탈 제거)","sub3":"랜드마인 프레스 (사선 밀기 궤적으로 상부 가슴 자극과 어깨 보호)","cue":"등받이를 30도로 세우고 바를 쇄골 아래쪽 가슴 상단에 내린다."},{"name":"디클라인 바벨 벤치프레스","family":"수평 밀기","primary":"대흉근 하부·상완삼두근","equipment":"바벨","risk_vars":[1,2,4,6],"caution_when":"머리가 심장보다 낮아 혈압·안압 상승이나 어지러움이 있을 때 회피","sub1":"어시스트 딥스 (머리 직립 유지로 정맥압 변수 2와 체중 부담 제거)","sub2":"케이블 크로스오버 (상단 하향 궤적으로 하부 가슴 수축과 변수 2 배제)","sub3":"좌식 체스트프레스 머신 (앉은 자세로 두부 압력 상승 변수 2 차단)","cue":"발 고정 패드에 의지해 반동을 주지 말고 명치 아래로 천천히 내린다."},{"name":"플랫 덤벨 벤치프레스","family":"수평 밀기","primary":"대흉근·전면 삼각근·상완삼두근","equipment":"덤벨","risk_vars":[1,2,4,6],"caution_when":"수평 와위가 부담되거나 하단에서 앞어깨가 과도하게 늘어나 당길 때 주의","sub1":"중립 그립 덤벨 프레스 (손바닥 마주보기로 견봉하 공간 압박 변수 4 완화)","sub2":"플로어프레스(바벨·덤벨) (바닥 정지로 하단 과신전 변수 4 원천 차단)","sub3":"좌식 체스트프레스 머신 (머리 직립 자세로 와위 변수 2와 흔들림 제거)","cue":"전완을 바닥과 수직으로 세우고 손목이 뒤로 꺾이지 않게 밀어 올린다."},{"name":"중립 그립 덤벨 프레스","family":"수평 밀기","primary":"대흉근·상완삼두근·전면 삼각근","equipment":"덤벨","risk_vars":[1,2,4],"caution_when":"누운 자세에서 두부 압력이 오르거나 무거운 덤벨 셋업이 버거울 때 주의","sub1":"좌식 체스트프레스 머신 (중립 손잡이 유지 채 와위 변수 2 완전 제거)","sub2":"스탠딩 케이블 체스트프레스 (직립 호흡 개방으로 변수 1과 2 동시 회피)","sub3":"푸시업 바(중립 손목) 푸시업 (맨몸 닫힌 사슬로 덤벨 셋업 부담 제거)","cue":"손바닥을 마주 본 채 팔꿈치를 몸통 가까이 붙여 수직 위로 밀어 낸다."},{"name":"인클라인 덤벨 프레스","family":"수평 밀기","primary":"대흉근 상부·전면 삼각근·상완삼두근","equipment":"덤벨","risk_vars":[4,6],"caution_when":"벤치가 너무 높거나 팔꿈치가 옆으로 벌어져 앞어깨가 집힐 때 주의","sub1":"랜드마인 프레스 (전방 45도 사선 궤적으로 어깨 끝 각도 변수 4 회피)","sub2":"좌식 체스트프레스 머신 (등받이 지지와 고정 경로로 변수 6 안정성 확보)","sub3":"스탠딩 케이블 체스트프레스 (케이블 상향 각도로 상부 흉근 자극 대체)","cue":"벤치를 30도로 맞추고 손목을 꺾지 않은 채 견갑면 안쪽으로 밀어 올린다."},{"name":"플로어프레스(바벨·덤벨)","family":"수평 밀기","primary":"대흉근·상완삼두근","equipment":"바벨·덤벨","risk_vars":[1,2],"caution_when":"바닥에 누워 머리가 낮아지는 자세나 팔꿈치를 튕겨 반동을 줄 때 주의","sub1":"좌식 체스트프레스 머신 (와위 변수 2를 끄고 가동 범위 끝을 조절)","sub2":"스탠딩 케이블 체스트프레스 (직립 자세로 혈압과 안압 변수 2 완전 배제)","sub3":"푸시업 바(중립 손목) 푸시업 (관절 가동 깊이 조절 가능한 닫힌 사슬 밀기)","cue":"삼두근이 바닥에 닿으면 1초 정지해 관성을 지운 뒤 힘차게 밀어 올린다."},{"name":"좌식 체스트프레스 머신","family":"수평 밀기","primary":"대흉근·전면 삼각근·상완삼두근","equipment":"머신","risk_vars":[4],"caution_when":"의자 높이가 맞지 않아 손잡이가 너무 뒤로 빠져 앞어깨가 당길 때 주의","sub1":"스탠딩 케이블 체스트프레스 (머신 궤적 구속 없이 체형에 맞춘 팔 경로)","sub2":"인클라인 푸시업 (기구 없이 상체를 세워 어깨와 혈압 부담 모두 완화)","sub3":"중립 그립 덤벨 프레스 (손잡이 폭과 손목 각도를 자유롭게 조절해 밀기)","cue":"의자를 조절해 손잡이를 유두 선에 맞추고 등받이에서 어깨를 떼지 않는다."},{"name":"스탠딩 케이블 체스트프레스","family":"수평 밀기","primary":"대흉근·전면 삼각근·코어 안정근","equipment":"케이블","risk_vars":[5],"caution_when":"무거운 중량에 끌려 허리가 과하게 젖혀지거나 상체가 비틀릴 때 주의","sub1":"좌식 체스트프레스 머신 (등받이 지지로 요추 신전 변수 5와 흔들림 차단)","sub2":"인클라인 푸시업 (상체를 세운 닫힌 사슬 동작으로 체중 기반 대흉근 자극)","sub3":"랜드마인 프레스 (사선 지면 반력으로 허리 꺾임 없이 상체 밀기 수행)","cue":"한 발을 뒤로 빼 기저면을 넓히고 배에 힘을 준 채 정면으로 길게 민다."},{"name":"맨바닥 푸시업","family":"수평 밀기","primary":"대흉근·전면 삼각근·상완삼두근","equipment":"맨몸","risk_vars":[2,4,5],"caution_when":"손목을 꺾을 때 시큰거리거나 복부 힘이 풀려 허리가 아래로 처질 때 주의","sub1":"푸시업 바(중립 손목) 푸시업 (손목 과신전 변수 4를 중립 정렬로 즉시 제거)","sub2":"인클라인 푸시업 (상체 경사로 부하율 하향과 수평 와위 변수 2 완화)","sub3":"좌식 체스트프레스 머신 (손목 하중과 체중 부담 없이 정밀한 중량 조절)","cue":"손끝을 약간 바깥으로 열고 엉덩이와 어깨가 한 판자처럼 동시에 오르내린다."},{"name":"푸시업 바(중립 손목) 푸시업","family":"수평 밀기","primary":"대흉근·상완삼두근·전면 삼각근","equipment":"맨몸","risk_vars":[2,4,5],"caution_when":"가동 범위가 깊어져 어깨 앞쪽이 과신전되거나 허리가 꺾일 때 주의","sub1":"인클라인 푸시업 (기울기를 높여 하중과 어깨 깊이 변수 4 동시 경감)","sub2":"플로어프레스(바벨·덤벨) (바닥 정지로 어깨 과신전 변수 4 원천 차단)","sub3":"좌식 체스트프레스 머신 (중립 손잡이로 손목 보호와 정밀 부하 조절)","cue":"손목 주름이 꺾이지 않게 바를 꽉 쥐고 가슴이 바 높이에 닿을 때 멈춘다."},{"name":"인클라인 푸시업","family":"수평 밀기","primary":"대흉근 하부·상완삼두근·전면 삼각근","equipment":"맨몸","risk_vars":[4],"caution_when":"벤치 모서리에 손목이 꺾이거나 발이 미끄러져 자세가 무너질 때 주의","sub1":"좌식 체스트프레스 머신 (손목 꺾임과 체중 부담을 없앤 안전 머신 밀기)","sub2":"스탠딩 케이블 체스트프레스 (직립 상태에서 손목 중립과 저항 각도 자유 조절)","sub3":"푸시업 바(중립 손목) 푸시업 (근력이 쌓인 뒤 바닥 평면으로 부하 확장)","cue":"손을 어깨보다 넓지 않게 벤치에 얹고 명치 끝이 가장자리에 닿게 내린다."},{"name":"딥스(평행봉)","family":"수평 밀기","primary":"대흉근 하부·상완삼두근·전면 삼각근","equipment":"맨몸","risk_vars":[1,4,6,7],"caution_when":"하단에서 어깨가 솟거나 앞어깨 관절낭과 쇄골 끝이 시큰거릴 때 회피","sub1":"어시스트 딥스 (보조 무게로 체중 부담과 하단 반동 변수 7 즉시 감소)","sub2":"인클라인 푸시업 (상완 과신전 변수 4 없이 하부 흉근과 삼두근 자극)","sub3":"좌식 체스트프레스 머신 (고정 등받이로 어깨 앞쪽 관절낭 압박 제거)","cue":"어깨를 아래로 끌어내린 채 위팔이 바닥과 평행할 때까지만 내려간다."},{"name":"어시스트 딥스","family":"수평 밀기","primary":"대흉근 하부·상완삼두근","equipment":"머신","risk_vars":[4],"caution_when":"보조 발판을 믿고 너무 깊이 내려가 앞어깨가 뒤로 꺾일 때 주의","sub1":"좌식 체스트프레스 머신 (어깨 신전 변수 4를 등받이에서 완전히 차단)","sub2":"케이블 트라이셉스 푸시다운(로프·바) (어깨 움직임 없이 삼두근 집중 강화)","sub3":"디클라인 바벨 벤치프레스 (하부 흉근 궤적 유지하며 중량 단계별 세분화)","cue":"무릎 패드에 체중을 맡기되 어깨가 귀로 올라가지 않게 목을 길게 유지한다."},{"name":"펙덱 플라이","family":"팔·어깨 단관절","primary":"대흉근","equipment":"머신","risk_vars":[4,6],"caution_when":"시작 핀이 너무 뒤쪽이라 팔이 등 뒤로 넘어가 앞어깨가 당길 때 주의","sub1":"케이블 크로스오버 (시작 가동 범위를 몸통 선 안쪽으로 자유롭게 제한)","sub2":"좌식 체스트프레스 머신 (팔꿈치 굴곡 결합으로 어깨 지렛대 변수 6 축소)","sub3":"스탠딩 케이블 체스트프레스 (가슴 모음과 밀기를 결합해 관절 부담 분산)","cue":"팔꿈치를 살짝 구부린 채 손바닥보다 팔꿈치 안쪽을 모은다는 느낌으로 민다."},{"name":"케이블 크로스오버","family":"팔·어깨 단관절","primary":"대흉근","equipment":"케이블","risk_vars":[4,6,7],"caution_when":"무게에 끌려 팔이 등 뒤로 젖혀지거나 상체 반동으로 모을 때 주의","sub1":"펙덱 플라이 (고정 등받이와 정지 핀으로 이완 끝 각도 변수 4 차단)","sub2":"스탠딩 케이블 체스트프레스 (팔꿈치를 굽혀 어깨 모멘트암 변수 6 감소)","sub3":"인클라인 덤벨 프레스 (다관절 프레스 전환으로 안정된 대흉근 자극 유지)","cue":"양팔이 몸통 선을 넘지 않게 제어하고 배꼽 앞쪽에서 천천히 손목을 모은다."},{"name":"덤벨 플라이","family":"팔·어깨 단관절","primary":"대흉근","equipment":"덤벨","risk_vars":[2,4,6],"caution_when":"하단에서 지렛대가 길어져 앞어깨가 과신전되거나 와위가 부담될 때 주의","sub1":"케이블 크로스오버 (일정한 장력 곡선과 와위 변수 2·하단 과부하 제거)","sub2":"펙덱 플라이 (등받이 지지와 가동 제한으로 변수 2와 변수 4 동시 회피)","sub3":"중립 그립 덤벨 프레스 (팔꿈치를 굽혀 지렛대 변수 6을 절반 이하로 축소)","cue":"팔꿈치 각도를 15도 굽힌 상태로 고정하고 위팔이 몸통과 나란할 때 멈춘다."},{"name":"스탠딩 바벨 오버헤드프레스","family":"수직 밀기","primary":"전면·측면 삼각근·상완삼두근","equipment":"바벨","risk_vars":[1,4,5,6,7],"caution_when":"바를 밀며 허리가 뒤로 꺾이거나 머리 위 가동 범위가 좁아 걸릴 때 주의","sub1":"시티드 덤벨 숄더프레스 (견갑면 30도 배치로 끝 각도 변수 4와 요추 신전 완화)","sub2":"랜드마인 프레스 (전방 대각선 궤적으로 요추 변수 5와 견봉하 충돌 제거)","sub3":"숄더프레스 머신 (등받이와 고정 궤적으로 균형 부담 변수 6과 반동 차단)","cue":"엉덩이와 배를 조여 허리를 잠그고 턱을 당긴 뒤 바를 수직선으로 올린다."},{"name":"시티드 덤벨 숄더프레스","family":"수직 밀기","primary":"전면·측면 삼각근·상완삼두근","equipment":"덤벨","risk_vars":[1,4,5,6],"caution_when":"팔꿈치를 완전히 옆으로 벌리거나 고중량 덤벨을 어깨 위로 올릴 때 주의","sub1":"랜드마인 프레스 (사선 각도로 수직 거상 끝 각도 변수 4 부담 절반 완화)","sub2":"숄더프레스 머신 (무거운 덤벨을 띄우는 초기 셋업 부담과 흔들림 변수 6 제거)","sub3":"인클라인 덤벨 프레스 (벤치 60도 경사로 어깨 충돌 없이 전면 삼각근 자극)","cue":"등받이를 80도로 세우고 팔꿈치를 몸 앞쪽 30도 각도로 모아 수직으로 민다."},{"name":"비하인드 넥 프레스","family":"수직 밀기","primary":"전면·측면 삼각근·상완삼두근","equipment":"바벨","risk_vars":[4,5,6],"caution_when":"목 뒤로 내릴 때 앞어깨가 당기거나 고개가 숙여져 목이 뻐근할 때 회피","sub1":"시티드 덤벨 숄더프레스 (견갑면 30도 전방 배치로 어깨·목 변수 4·5 제거)","sub2":"랜드마인 프레스 (전방 45도 밀기로 경추 전방 굽힘과 관상면 압박 차단)","sub3":"숄더프레스 머신 (머리 앞쪽 수직 궤적으로 안전하게 삼각근 전체 강화)","cue":"바를 억지로 목 아래까지 내리지 말고 귀 높이에서 멈춰 목 정렬을 지킨다."},{"name":"아놀드 프레스","family":"수직 밀기","primary":"전면·측면 삼각근·상완삼두근","equipment":"덤벨","risk_vars":[4,6],"caution_when":"회전하며 들어 올릴 때 앞어깨 힘줄이 걸리거나 손목이 비틀릴 때 주의","sub1":"시티드 덤벨 숄더프레스 (회전 구간을 생략해 견봉하 마찰 변수 4 즉시 감소)","sub2":"중립 그립 덤벨 프레스 (해머 그립 유지로 회전근개 마찰 없이 수직·사선 밀기)","sub3":"덤벨 사이드 레터럴 레이즈 (측면 삼각근 자극을 단관절 동작으로 분리 수행)","cue":"팔을 먼저 벌린 뒤 올리지 말고 가슴 앞 회전과 상승을 부드럽게 연결한다."},{"name":"랜드마인 프레스","family":"수직 밀기","primary":"전면 삼각근·대흉근 상부·상완삼두근","equipment":"바벨","risk_vars":[5],"caution_when":"한 팔로 무겁게 밀 때 골반이 돌아가거나 허리가 과하게 젖혀질 때 주의","sub1":"인클라인 덤벨 프레스 (등받이 지지로 코어·요추 비틀림 변수 5를 차단)","sub2":"숄더프레스 머신 (좌우 균일한 고정 궤적으로 비대칭 몸통 회전 방지)","sub3":"스탠딩 케이블 체스트프레스 (상향 사선 케이블 각도로 같은 밀기 궤적 구현)","cue":"골반을 정면에 고정한 채 팔꿈치를 몸 앞에 두고 사선 위 45도로 길게 민다."},{"name":"숄더프레스 머신","family":"수직 밀기","primary":"전면·측면 삼각근·상완삼두근","equipment":"머신","risk_vars":[4],"caution_when":"의자 높이가 맞지 않아 손잡이가 너무 낮거나 어깨가 솟아 집힐 때 주의","sub1":"랜드마인 프레스 (머신 고정 궤적을 벗어나 몸에 맞는 사선 각도로 밀기)","sub2":"시티드 덤벨 숄더프레스 (중립 손잡이나 견갑면 각도를 자유롭게 세밀 조절)","sub3":"덤벨 사이드 레터럴 레이즈 (프레스가 불편할 때 삼각근 부하만 단독 유지)","cue":"의자를 맞춰 손잡이를 턱 높이에 두고 중립 그립을 우선 선택해 밀어 올린다."},{"name":"덤벨 사이드 레터럴 레이즈","family":"팔·어깨 단관절","primary":"측면 삼각근","equipment":"덤벨","risk_vars":[4,6,7],"caution_when":"새끼손가락을 들거나 어깨 높이 이상으로 올려 옆어깨가 집힐 때 주의","sub1":"케이블 사이드 레터럴 레이즈 (하단 구간 장력 유지로 반동 치팅 변수 7 억제)","sub2":"숄더프레스 머신 (팔꿈치를 굽혀 짧은 지렛대 변수 6으로 삼각근 부하 유지)","sub3":"업라이트 로우 (넓은 그립 가슴 높이 제한으로 모멘트암 변수 6 절반 축소)","cue":"엄지가 앞위를 향하게 두고 몸 앞쪽 30도 각도로 어깨 높이까지만 벌린다."},{"name":"케이블 사이드 레터럴 레이즈","family":"팔·어깨 단관절","primary":"측면 삼각근","equipment":"케이블","risk_vars":[4,6],"caution_when":"팔을 등 뒤로 빼거나 어깨 위로 높이 들어 옆어깨가 걸릴 때 주의","sub1":"덤벨 사이드 레터럴 레이즈 (케이블 기구 부재 시 견갑면 30도 각도로 대체)","sub2":"업라이트 로우 (넓은 그립으로 70도 이하까지만 당겨 측면 삼각근 자극)","sub3":"시티드 덤벨 숄더프레스 (단관절 지렛대 부담이 클 때 다관절 밀기로 전환)","cue":"도르래를 손목 높이에 맞추고 승모근이 들리기 전 어깨선까지만 멀리 뻗는다."},{"name":"업라이트 로우","family":"팔·어깨 단관절","primary":"측면 삼각근·상부 승모근","equipment":"바벨","risk_vars":[4,5,7],"caution_when":"좁은 그립으로 턱까지 당겨 옆어깨 충돌이나 손목 꺾임이 생길 때 회피","sub1":"덤벨 사이드 레터럴 레이즈 (견갑면 외회전 유지로 어깨 내회전 충돌 변수 4 제거)","sub2":"케이블 사이드 레터럴 레이즈 (손목 비틀림 없이 측면 삼각근만 정밀 고립)","sub3":"랜드마인 프레스 (충돌 각도를 피해 전면과 측면 삼각근 협응 강화)","cue":"어깨너비보다 넓게 잡고 팔꿈치를 명치 높이 70도까지만 옆으로 들어 올린다."},{"name":"프론트 레이즈","family":"팔·어깨 단관절","primary":"전면 삼각근","equipment":"덤벨","risk_vars":[5,6,7],"caution_when":"무게를 올리려고 허리를 뒤로 젖혀 반동을 주거나 목이 앞으로 빠질 때 주의","sub1":"랜드마인 프레스 (허리 반동 없이 사선 밀기로 전면 삼각근을 안정적으로 자극)","sub2":"인클라인 덤벨 프레스 (팔꿈치를 굽혀 긴 지렛대 변수 6을 줄인 전면 자극)","sub3":"케이블 사이드 레터럴 레이즈 (과부하된 전면 대신 측면 삼각근 균형 보강)","cue":"등을 벽이나 벤치에 기댄 기분으로 허리를 세우고 쇄골 높이까지만 올린다."},{"name":"라잉 트라이셉스 익스텐션(스컬크러셔)","family":"팔·어깨 단관절","primary":"상완삼두근","equipment":"바벨","risk_vars":[2,4,7],"caution_when":"팔꿈치를 굽힌 하단에서 힘줄이 당기거나 팔꿈치 뒤쪽이 시큰거릴 때 주의","sub1":"케이블 트라이셉스 푸시다운(로프·바) (와위 변수 2와 팔꿈치 끝 과부하 제거)","sub2":"오버헤드 케이블 트라이셉스 익스텐션 (일정한 케이블 장력으로 튕김 변수 7 차단)","sub3":"플로어프레스(바벨·덤벨) (중립 팔꿈치 정렬로 삼두근에 높은 중량 안전 전달)","cue":"바를 정수리 뒤로 천천히 내리고 팔꿈치가 벌어지지 않게 고정한 채 편다."},{"name":"케이블 트라이셉스 푸시다운(로프·바)","family":"팔·어깨 단관절","primary":"상완삼두근","equipment":"케이블","risk_vars":[4],"caution_when":"무거운 무게에 어깨가 앞으로 말리거나 일자 바에서 손목이 꺾일 때 주의","sub1":"오버헤드 케이블 트라이셉스 익스텐션 (삼두근 장두 신전 자극까지 확장)","sub2":"어시스트 딥스 (보조 무게를 활용해 다관절 삼두근·하부 흉근 협응 수행)","sub3":"중립 그립 덤벨 프레스 (좁은 팔꿈치 폭으로 팔꿈치 부담 없이 삼두근 보강)","cue":"위팔을 옆구리에 붙인 채 아랫팔만 움직여 아래로 로프를 당겨 완전히 편다."},{"name":"오버헤드 케이블 트라이셉스 익스텐션","family":"팔·어깨 단관절","primary":"상완삼두근","equipment":"케이블","risk_vars":[4,5],"caution_when":"팔을 머리 위로 들 때 어깨가 걸리거나 허리가 뒤로 꺾여 부담될 때 주의","sub1":"케이블 트라이셉스 푸시다운(로프·바) (팔을 내린 자세로 어깨 끝 각도 변수 4 제거)","sub2":"라잉 트라이셉스 익스텐션(스컬크러셔) (등받이 지지로 요추 신전 변수 5 차단)","sub3":"플로어프레스(바벨·덤벨) (어깨 굴곡 부담 없이 좁은 그립으로 삼두근 강화)","cue":"갈비뼈를 아래로 내리고 팔꿈치가 귀 옆에서 벌어지지 않게 앞 위로 뻗는다."},{"name":"오버그립 풀업(턱걸이)","family":"수직 당기기","primary":"광배근·대원근","equipment":"맨몸","risk_vars":[4,7],"caution_when":"어깨 앞쪽이 걸리거나 팔꿈치 바깥쪽이 찌릿할 때, 반동 없인 반복이 안 될 때","sub1":"중립 그립 풀업 (상완 내회전과 전완 회내 비틀림 변수 4 완화)","sub2":"중립·맥그립 랫풀다운 (체중 이하로 부하 조절 및 끝 각도 변수 4 제어)","sub3":"어시스트 풀업 (발판 보조로 반동 변수 7과 견갑 과부하 제거)","cue":"가슴을 천장으로 열며 팔꿈치를 옆구리 호를 따라 수직으로 내린다."},{"name":"언더그립 친업","family":"수직 당기기","primary":"광배근·상완이두근","equipment":"맨몸","risk_vars":[4,7],"caution_when":"손목이 꺾이거나 팔꿈치 안쪽이 당기고, 매달린 하단에서 어깨가 들릴 때","sub1":"중립 그립 풀업 (손목·팔꿈치 과도한 회외 끝 각도 변수 4 제거)","sub2":"언더그립 랫풀다운 (체중보다 가벼운 중량으로 이두건 변수 4 완화)","sub3":"케이블 로프 랫풀다운 (전완 회전 자유도로 손목·팔꿈치 관절 정렬)","cue":"어깨를 귀에서 멀리 내린 뒤 쇄골이 봉에 닿는 느낌으로 당긴다."},{"name":"중립 그립 풀업","family":"수직 당기기","primary":"광배근·상완요골근","equipment":"맨몸","risk_vars":[4,7],"caution_when":"맨몸 체중 부하가 과해 매달린 하단에서 어깨가 솟거나 반동을 쓸 때","sub1":"어시스트 풀업 (중립 손잡이와 발판 보조로 부하·반동 변수 7 제거)","sub2":"중립·맥그립 랫풀다운 (중량을 세밀히 낮춰 끝 각도 변수 4 조절)","sub3":"인버티드 로우 (발을 바닥에 대어 체중 부하를 수평 당기기로 분산)","cue":"손바닥이 마주 보게 쥔 채 견갑골을 먼저 아래로 당겨 몸을 띄운다."},{"name":"어시스트 풀업","family":"수직 당기기","primary":"광배근·대원근","equipment":"머신","risk_vars":[4],"caution_when":"최하단에서 어깨가 귀까지 솟구치며 견갑 고정이 풀리거나 흉추가 굽을 때","sub1":"중립·맥그립 랫풀다운 (고정된 좌석에서 체중 제약 없이 변수 4 조절)","sub2":"원암 케이블 랫풀다운 (한쪽씩 견갑면 정렬을 맞춰 어깨 걸림 제거)","sub3":"체스트 서포티드 로우 (가슴 기대로 요추·어깨 보상 변수 함께 차단)","cue":"무릎 발판에 기대지 말고 팔꿈치를 갈비뼈 옆으로 천천히 끌어내린다."},{"name":"와이드 랫풀다운","family":"수직 당기기","primary":"광배근·대원근","equipment":"케이블","risk_vars":[4,5],"caution_when":"목을 앞으로 빼거나 봉을 목 뒤로 넘기며 어깨 앞쪽이 집힐 때","sub1":"중립·맥그립 랫풀다운 (팔꿈치를 몸통 앞 견갑면으로 모아 변수 4 제거)","sub2":"원암 케이블 랫풀다운 (자유로운 전완 회전으로 어깨 끝 각도 해소)","sub3":"스트레이트 암 풀다운 (팔꿈치 굴곡 없이 견관절 신전으로 광배 분리)","cue":"상체를 과도하게 눕히지 말고 쇄골 위쪽으로 봉을 수직에 가깝게 당긴다."},{"name":"중립·맥그립 랫풀다운","family":"수직 당기기","primary":"광배근·하부승모근","equipment":"케이블","risk_vars":[4],"caution_when":"고중량을 당기려 상체를 뒤로 크게 젖히거나 어깨가 앞으로 말릴 때","sub1":"원암 케이블 랫풀다운 (편측 회전 자유도로 어깨 걸림 변수 4 제거)","sub2":"체스트 서포티드 로우 (가슴 패드 지지로 상체 반동과 요추 보상 차단)","sub3":"스트레이트 암 풀다운 (팔·전완 개입을 줄이고 광배근 궤적만 유지)","cue":"손잡이를 배가 아닌 쇄골 아래로 내리며 팔꿈치로 바닥을 누른다."},{"name":"스트레이트 암 풀다운","family":"수직 당기기","primary":"광배근·대원근","equipment":"케이블","risk_vars":[4,6],"caution_when":"팔을 높이 올릴 때 어깨 앞이 찌릿하거나 당길 때 허리가 과신전될 때","sub1":"중립·맥그립 랫풀다운 (팔꿈치를 굽혀 지렛대 거리 변수 6 대폭 축소)","sub2":"시티드 케이블 로우 (몸통 가까이 당겨 어깨 끝 각도 변수 4 완화)","sub3":"체스트 서포티드 로우 (가슴 패드 지지로 요추 신전 보상 완벽 차단)","cue":"팔꿈치를 살짝만 고정하고 손잡이가 허벅지에 닿을 때까지 호를 그린다."},{"name":"바벨 벤트오버 로우","family":"수평 당기기","primary":"광배근·중부승모근·능형근","equipment":"바벨","risk_vars":[1,5,6],"caution_when":"허리가 뻐근하거나 숙인 자세를 버티는 동안 요추가 둥글게 말릴 때","sub1":"체스트 서포티드 로우 (가슴 패드 기대로 요추 전단력 변수 5·6 제거)","sub2":"원암 덤벨 로우 (한 손 벤치 지지로 척추 굽힘과 모멘트암 변수 6 축소)","sub3":"시티드 케이블 로우 (앉은 자세로 허리 축성 부하와 변수 5 완화)","cue":"고관절을 접어 상체를 고정하고 바벨을 배꼽 방향으로 스치듯 당긴다."},{"name":"펜들레이 로우","family":"수평 당기기","primary":"광배근·능형근·척추기립근","equipment":"바벨","risk_vars":[1,5,6,7],"caution_when":"허리 부담이 잦거나 폭발적으로 당길 때 몸통 반동이 심하게 개입될 때","sub1":"체스트 서포티드 로우 (상체 지지대로 지면 평행 모멘트암 변수 6 제거)","sub2":"시티드 케이블 로우 (통제된 속도로 급격한 가속 반동 변수 7 차단)","sub3":"인버티드 로우 (척추 중립 유지 하에 가벼운 체중 수평 당기기 수행)","cue":"매 반복마다 바벨을 바닥에 완전히 내려놓고 요추 중립을 다시 잡는다."},{"name":"원암 덤벨 로우","family":"수평 당기기","primary":"광배근·대원근","equipment":"덤벨","risk_vars":[5,6],"caution_when":"고중량 덤벨을 당기며 상체가 한쪽으로 크게 비틀리고 허리가 꺾일 때","sub1":"체스트 서포티드 로우 (양측 가슴 지지로 척추 비틀림 변수 5 완전 제거)","sub2":"원암 시티드 케이블 로우 (수직 중력 대신 수평 장력으로 관절 안정)","sub3":"인클라인 벤치 덤벨 로우 (벤치에 가슴을 대고 양팔 대칭 당기기 수행)","cue":"벤치를 짚은 손과 발로 바닥을 밀어 몸통 회전을 막고 골반 쪽으로 당긴다."},{"name":"체스트 서포티드 로우(가슴 지지 로우)","family":"수평 당기기","primary":"중부승모근·능형근·광배근","equipment":"머신","risk_vars":[4],"caution_when":"가슴 패드 압박으로 숨이 막히거나 팔꿈치를 몸통 뒤로 과도하게 꺾을 때","sub1":"시티드 케이블 로우 (패드 압박 없이 중립 그립으로 흉곽 호흡 확보)","sub2":"원암 덤벨 로우 (가슴 압박을 피하고 한 손 기대로 요추 부하 경감)","sub3":"인버티드 로우 (패드 없이 체중을 조절해 자연스러운 견갑 후인 수행)","cue":"가슴을 패드에 붙인 채 어깨가 앞으로 말리지 않게 견갑을 모아 당긴다."},{"name":"시티드 케이블 로우","family":"수평 당기기","primary":"광배근·중부승모근·능형근","equipment":"케이블","risk_vars":[5,6],"caution_when":"이완할 때 허리가 굽고 당길 때 상체를 뒤로 넘기며 반동을 쓸 때","sub1":"체스트 서포티드 로우 (앞뒤 스윙과 요추 굴곡 변수 5·6 원천 차단)","sub2":"원암 시티드 케이블 로우 (가벼운 편측 중량으로 상체 반동 줄임)","sub3":"인버티드 로우 (몸통을 판자처럼 고정해 허리 전후 스윙 방지)","cue":"발판에 발을 고정하고 상체를 수직으로 세운 채 배꼽 아래로 당긴다."},{"name":"티바 로우","family":"수평 당기기","primary":"광배근·능형근·후면삼각근","equipment":"바벨","risk_vars":[1,5,6],"caution_when":"고중량 원판 무게로 허리가 당기거나 숨을 참아 얼굴에 압력이 찰 때","sub1":"체스트 서포티드 티바 로우 (패드 지지로 요추 모멘트암 변수 6 제거)","sub2":"시티드 케이블 로우 (앉아서 호흡을 유지하며 발살바 변수 1 완화)","sub3":"원암 덤벨 로우 (한 손 지지로 요추 전단력과 척추 굽힘 변수 5 경감)","cue":"무릎을 살짝 굽혀 엉덩이를 뒤로 빼고 등 각도를 유지한 채 당긴다."},{"name":"인버티드 로우","family":"수평 당기기","primary":"중부승모근·능형근·후면삼각근","equipment":"맨몸","risk_vars":[4],"caution_when":"엉덩이가 아래로 처지며 허리가 꺾이거나 목을 봉 쪽으로 빼며 당길 때","sub1":"시티드 케이블 로우 (발 위치 조절 대신 중량 핀으로 부하 정밀 조절)","sub2":"체스트 서포티드 로우 (코어 피로 없이 등 근력에만 집중해 자극)","sub3":"밴드 페이스풀 (부하를 더 낮춰 견갑 후인 감각만 가볍게 학습)","cue":"머리부터 뒤꿈치까지 일직선을 유지하고 가슴이 봉에 닿게 당긴다."},{"name":"페이스풀","family":"팔·어깨 단관절","primary":"후면삼각근·중하부승모근·외회전근","equipment":"케이블","risk_vars":[4,5],"caution_when":"당길 때 턱이 앞으로 빠지며 목이 뭉치거나 허리를 뒤로 과신전할 때","sub1":"체스트 서포티드 리어델트 플라이 (패드 기대로 허리·목 보상 변수 5 제거)","sub2":"시티드 페이스풀 (앉아서 골반을 고정해 상체 뒤젖힘 변수 5 차단)","sub3":"밴드 풀 어파트 (수평 궤적으로 과도한 외회전 끝 각도 변수 4 완화)","cue":"이마 높이로 로프를 당기며 엄지가 뒤를 향하도록 외회전을 만든다."},{"name":"리어델트 플라이(펙덱·덤벨)","family":"팔·어깨 단관절","primary":"후면삼각근·능형근","equipment":"머신","risk_vars":[4,6],"caution_when":"목과 위쪽 승모근이 먼저 뭉치거나 팔을 너무 뒤로 젖혀 어깨가 걸릴 때","sub1":"케이블 리어델트 플라이 (일정한 장력선으로 상단 과부하 변수 6 조절)","sub2":"체스트 서포티드 인클라인 로우 (모멘트암을 줄여 승모근 과개입 억제)","sub3":"페이스풀 (외회전을 동반해 견봉하 공간 확보 및 변수 4 해소)","cue":"손잡이를 뒤로 꺾지 말고 팔을 바깥쪽 벽으로 길게 밀어내며 연다."},{"name":"바벨 슈러그","family":"팔·어깨 단관절","primary":"상부승모근·견갑거근","equipment":"바벨","risk_vars":[1,5,7],"caution_when":"목덜미 긴장이 잦거나 턱을 앞으로 내밀며 반동으로 들어 올릴 때","sub1":"덤벨 슈러그 (몸통 양옆 배치로 전방 쏠림과 경추 변수 5 제거)","sub2":"트랩바 슈러그 (자연스러운 중립 그립과 균등한 수직 궤적 확보)","sub3":"페이스풀 (하부승모근·외회전근 활성으로 어깨 높이 긴장 균형)","cue":"어깨를 돌리지 말고 턱을 당긴 상태에서 귀를 향해 수직으로만 올린다."},{"name":"스트레이트 바벨 컬","family":"팔·어깨 단관절","primary":"상완이두근·상완근","equipment":"바벨","risk_vars":[4,5,7],"caution_when":"바를 잡았을 때 손목 바깥쪽이나 전완이 시큰거리고 허리 반동이 생길 때","sub1":"이지바 컬 (바의 굽은 각도로 손목 과도한 회외 끝 각도 변수 4 해소)","sub2":"해머 컬 (손바닥 마주 보기 중립 그립으로 전완 비틀림 완전 제거)","sub3":"케이블 로프 컬 (회전 자유도가 높은 로프로 손목·팔꿈치 정렬 보호)","cue":"팔꿈치를 옆구리 앞에 고정하고 허리 반동 없이 전완만 천천히 접는다."},{"name":"이지바 컬","family":"팔·어깨 단관절","primary":"상완이두근·상완요골근","equipment":"바벨","risk_vars":[4,5,7],"caution_when":"팔꿈치 힘줄이 당기거나 마지막 몇 회를 넘기려고 허리를 뒤로 젖힐 때","sub1":"덤벨 교차 컬 (양팔 독립 움직임으로 좌우 관절 비대칭 변수 4 제거)","sub2":"케이블 베이시안 컬 (일정한 신장성 장력으로 과중량 치팅 변수 7 차단)","sub3":"스파이더 컬 (벤치에 가슴을 기대 상체 반동과 요추 신전 변수 5 억제)","cue":"손목이 뒤로 꺾이지 않게 바를 감싸 쥐고 내릴 때 천천히 버틴다."},{"name":"해머 컬","family":"팔·어깨 단관절","primary":"상완요골근·상완근·상완이두근","equipment":"덤벨","risk_vars":[7],"caution_when":"무거운 덤벨을 튕겨 올리느라 어깨와 몸통이 앞뒤로 크게 흔들릴 때","sub1":"케이블 로프 해머 컬 (중립 그립 유지 하에 전 구간 일정한 저항 확보)","sub2":"머신 중립 프리처 컬 (팔 지지대로 어깨·몸통 반동 변수 7 완전 제거)","sub3":"원암 교차 해머 컬 (가벼운 중량으로 한 팔씩 통제된 수축 집중)","cue":"엄지가 천장을 향한 채 팔꿈치 위치를 고정하고 망치질하듯 접는다."},{"name":"인클라인 덤벨 컬","family":"팔·어깨 단관절","primary":"상완이두근 장두","equipment":"덤벨","risk_vars":[4,6],"caution_when":"어깨 앞쪽이 찌릿하거나 팔을 뒤로 넘겼을 때 이두건 부위가 당길 때","sub1":"케이블 베이시안 컬 (등받이 대신 스텝 조절로 신전 각도 변수 4 제어)","sub2":"시티드 수직 덤벨 컬 (어깨 신전을 줄여 이두근 장두건 끝 각도 압박 제거)","sub3":"스파이더 컬 (팔을 앞으로 두어 견관절 과신전 변수 4를 완전히 회피)","cue":"등받이를 기울이고 팔꿈치가 앞으로 끌려 나오지 않게 고정해 접는다."},{"name":"케이블 베이시안 컬","family":"팔·어깨 단관절","primary":"상완이두근 장두","equipment":"케이블","risk_vars":[4],"caution_when":"케이블에서 너무 앞으로 나가 어깨가 앞으로 말리며 앞쪽 관절이 아플 때","sub1":"측면 원암 케이블 컬 (어깨 신전을 줄여 이두건 끝 각도 변수 4 완화)","sub2":"시티드 덤벨 컬 (안정된 좌석 자세로 전방 견인력 없이 이두근 단련)","sub3":"스파이더 컬 (팔을 몸통 앞에 두어 견관절 전방 스트레스를 완전 차단)","cue":"가슴을 펴고 팔을 뒤로 자연스럽게 둔 상태에서 전완만 부드럽게 접는다."},{"name":"프리처 컬","family":"팔·어깨 단관절","primary":"상완근·상완이두근 단두","equipment":"머신","risk_vars":[4,7],"caution_when":"패드 끝에서 팔꿈치가 꽉 펴질 때 팔 접히는 부위가 찌릿하거나 당길 때","sub1":"케이블 프리처 컬 (최하단에서 케이블 장력 분산으로 끝 각도 변수 4 완화)","sub2":"스파이더 컬 (패드 압박 없이 중력 방향을 바꿔 원위건 부담 축소)","sub3":"해머 컬 (중립 그립으로 이두 원위건과 팔꿈치 전방 부담 경감)","cue":"겨드랑이를 패드 상단에 밀착하고 최하단에서 팔꿈치를 미세하게 남긴다."},{"name":"윗몸일으키기(싯업)","family":"코어·안정화","primary":"복직근·장요근","equipment":"맨몸","risk_vars":[5,7],"caution_when":"허리 통증 이력이 있거나 목 뒤를 손으로 잡아당기며 반동으로 일어날 때","sub1":"맥길 컬업 (요추 중립과 한쪽 무릎 세움으로 척추 굴곡 변수 5 제거)","sub2":"버드독·데드버그 (바닥에 허리를 밀착해 척추 압박 없이 코어 안정화)","sub3":"플랭크 (척추를 굽히지 않고 등척성 버티기로 복벽 강성 확보)","cue":"목을 손으로 당기지 말고 발 고정 반동 없이 흉추만 말며 천천히 오른다."},{"name":"크런치(맥길 컬업 포함)","family":"코어·안정화","primary":"복직근","equipment":"맨몸","risk_vars":[5],"caution_when":"윗몸을 올릴 때 목 앞쪽이 당기거나 허리가 바닥에서 과하게 뜰 때","sub1":"데드버그 (머리를 바닥에 둔 채 사지 교차로 경추 굴곡 변수 5 완전 제거)","sub2":"플랭크 (척추 굴곡 움직임 없이 복직근과 복횡근의 전방 장력 유지)","sub3":"팔로프 프레스 (서서 수행해 바닥 경추 굽힘과 요추 굴곡 차단)","cue":"한쪽 무릎을 세워 허리를 받치고 턱과 가슴 사이 주먹 간격을 지킨다."},{"name":"행잉 레그레이즈","family":"코어·안정화","primary":"복직근·장요근","equipment":"맨몸","risk_vars":[4,5,7],"caution_when":"어깨가 매달리기 힘들거나 다리를 내릴 때 허리가 꺾이며 몸이 흔들릴 때","sub1":"캡틴스 체어 니레이즈 (팔꿈치 지지로 매달림 어깨 변수 4와 스윙 제거)","sub2":"리버스 크런치 (바닥에 등을 대어 요추 과신전과 반동 변수 5·7 차단)","sub3":"데드버그 (요추를 바닥에 밀착한 상태에서 고관절 굴곡 안정성만 훈련)","cue":"다리를 흔들지 말고 골반을 가슴 쪽으로 말아 올리며 천천히 내린다."},{"name":"플랭크","family":"코어·안정화","primary":"복횡근·복직근","equipment":"맨몸","risk_vars":[1,5],"caution_when":"버티는 중 허리가 아래로 처져 뻐근하거나 숨을 꾹 참아 얼굴이 붉어질 때","sub1":"무릎 대고 플랭크 (지지 간격을 줄여 요추 꺾임 변수 5 대폭 경감)","sub2":"인클라인 플랭크 (상체를 벤치에 올려 지렛대 부하와 혈압 변수 1 완화)","sub3":"데드버그 (체중 지지 대신 바닥에 누워 요추 꺾임 없이 복압 학습)","cue":"엉덩이와 복부에 힘을 주어 허리가 처지지 않게 하며 규칙적으로 내쉰다."},{"name":"사이드 플랭크(사이드 브리지)","family":"코어·안정화","primary":"외복사근·내복사근·요방형근·중둔근","equipment":"맨몸","risk_vars":[4],"caution_when":"버티는 쪽 어깨가 귀 쪽으로 솟아 시큰거리거나 손목·팔꿈치가 아플 때","sub1":"무릎 굽힌 사이드 브리지 (지렛대 팔을 줄여 어깨 압박 변수 4 대폭 경감)","sub2":"인클라인 사이드 플랭크 (벤치 지지 각도로 체중 분산 및 어깨 부담 완화)","sub3":"팔로프 프레스 (체중을 팔에 싣지 않고 서서 동일한 측방 항회전 자극)","cue":"아래쪽 팔꿈치로 바닥을 강하게 밀며 골반이 뒤로 빠지지 않게 세운다."},{"name":"버드독·데드버그","family":"코어·안정화","primary":"복횡근·다열근·둔근","equipment":"맨몸","risk_vars":[],"caution_when":"무릎이나 손목 바닥 닿는 부위가 불편하거나 팔다리 뻗을 때 허리가 꺾일 때","sub1":"수건 받친 데드버그 (무릎·손목 지지 없이 누운 자세로 관절 압박 제거)","sub2":"다리만 교차 데드버그 (팔 움직임을 빼서 목·어깨 긴장까지 추가 경감)","sub3":"팔로프 프레스 (무릎 대기가 불편할 때 서서 척추 중립 항회전 수행)","cue":"팔과 다리를 뻗어도 허리 아치가 변하지 않게 복부에 얕은 긴장을 유지한다."},{"name":"팔로프 프레스·파머스 워크","family":"코어·안정화","primary":"복사근·복횡근·전완근·중둔근","equipment":"케틀벨·기타","risk_vars":[1,5],"caution_when":"무거운 중량을 들고 걸을 때 상체가 기울어 허리가 꺾이거나 숨을 참을 때","sub1":"가벼운 원암 수트케이스 캐리 (호흡을 유지하며 측방 코어 변수 1·5 조절)","sub2":"하프닐링 팔로프 프레스 (보행 충격을 없애고 무릎 지지 자세로 골반 고정)","sub3":"사이드 플랭크 (중량 쥐기 악력 부담 없이 측방 안정화 자극 유지)","cue":"어깨가 한쪽으로 기울지 않게 정수리를 위로 뽑고 호흡을 이어간다."}];
+
+  const RISK_VARS = {
+    1: { short: "숨 참기", full: "변수 1 · 숨 참고 힘주기" },
+    2: { short: "머리 역전·와위", full: "변수 2 · 머리 높이 역전·수평 와위" },
+    3: { short: "착지·반동 충격", full: "변수 3 · 착지·반동 충격" },
+    4: { short: "끝 각도 압박", full: "변수 4 · 관절 끝 각도 압박" },
+    5: { short: "척추 굽힘·비틀기", full: "변수 5 · 척추 굽힘·비틀기 결합" },
+    6: { short: "무게 중심 이탈", full: "변수 6 · 멀어지는 무게 중심" },
+    7: { short: "가속·반동", full: "변수 7 · 급격한 가속·반동" }
+  };
+
+  const CONDITIONS = [
+    { id: "back", label: "허리 뻐근·말림", vars: [5, 6], varsText: "차단 변수: 5, 6" },
+    { id: "knee", label: "앞무릎 시큰거림", vars: [3, 4], varsText: "차단 변수: 3, 4" },
+    { id: "shoulder", label: "어깨 앞쪽 걸림", vars: [4], varsText: "차단 변수: 4" },
+    { id: "neck", label: "목·윗승모 과긴장", vars: [5, 6], varsText: "차단 변수: 5, 6" },
+    { id: "wrist", label: "손목·팔꿈치 찌릿", vars: [4], varsText: "차단 변수: 4" },
+    { id: "ankle", label: "발목 뻣뻣·발바닥", vars: [3, 4], varsText: "차단 변수: 3, 4" },
+    { id: "bp", label: "혈압 관리", vars: [1, 2], varsText: "차단 변수: 1, 2" },
+    { id: "iop", label: "안압·눈 압력 주의", vars: [1, 2], varsText: "차단 변수: 1, 2" }
+  ];
+
+  const FAMILIES = [
+    "전체",
+    "무릎 우세 하체",
+    "고관절 경첩",
+    "수평 밀기",
+    "수직 밀기",
+    "수직 당기기",
+    "수평 당기기",
+    "팔·어깨 단관절",
+    "코어·안정화",
+    "런지·단측 하체",
+    "고관절 신전·둔근",
+    "둔근·햄스트링 단관절",
+    "종아리·발목 단관절"
+  ];
+
+  const state = {
+    selectedConditions: new Set(),
+    selectedFamily: "전체",
+    searchQuery: "",
+    statusFilter: "all",
+    expanded: false,
+    rmWeight: 80,
+    rmReps: 5,
+    barWeight: 20,
+    splitDays: 3,
+    splitCond: "standard"
+  };
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function normText(str) {
+    return String(str).toLowerCase().replace(/\s+/g, "");
+  }
+
+  function getBlockedVars() {
+    const blocked = new Set();
+    CONDITIONS.forEach(function(c) {
+      if (state.selectedConditions.has(c.id)) {
+        c.vars.forEach(function(v) { blocked.add(v); });
+      }
+    });
+    return blocked;
+  }
+
+  function formatSub(subText) {
+    const idx = subText.indexOf(" (");
+    if (idx === -1) return "<strong>" + esc(subText) + "</strong>";
+    const title = subText.slice(0, idx);
+    const reason = subText.slice(idx);
+    return "<strong>" + esc(title) + "</strong><span style=\"color:var(--ink2);\">" + esc(reason) + "</span>";
+  }
+
+  /* ==================== 도구 1 렌더링 ==================== */
+  const elCondBtns = document.getElementById("condition-buttons");
+  const elVarPills = document.getElementById("var-status-pills");
+  const elFamilyFilters = document.getElementById("family-filters");
+  const elSearchInput = document.getElementById("exercise-search");
+  const elClearSearch = document.getElementById("clear-search");
+  const elResetTool1 = document.getElementById("reset-tool1");
+  const elStatusTabs = document.getElementById("status-tabs");
+  const elActiveSummary = document.getElementById("active-cond-summary");
+  const elToggleExpand = document.getElementById("toggle-expand");
+  const elResultsFrame = document.getElementById("results-frame");
+  const elResultsGrid = document.getElementById("exercise-results");
+
+  function buildConditionButtons() {
+    elCondBtns.innerHTML = CONDITIONS.map(function(c) {
+      const active = state.selectedConditions.has(c.id);
+      return (
+        '<button type="button" class="cond-btn' + (active ? " is-active" : "") + '" data-cond="' + esc(c.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+          '<span class="c-title"><span>' + esc(c.label) + '</span><span class="c-state">' + (active ? "차단 중" : "선택") + "</span></span>" +
+          '<span class="c-vars">' + esc(c.varsText) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+  }
+
+  function buildFamilyButtons() {
+    const counts = { "전체": EXERCISES.length };
+    EXERCISES.forEach(function(ex) {
+      counts[ex.family] = (counts[ex.family] || 0) + 1;
+    });
+    elFamilyFilters.innerHTML = FAMILIES.map(function(fam) {
+      const active = state.selectedFamily === fam;
+      return (
+        '<button type="button" class="fam-btn' + (active ? " is-active" : "") + '" data-family="' + esc(fam) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+          esc(fam) + " (" + (counts[fam] || 0) + ")" +
+        "</button>"
+      );
+    }).join("");
+  }
+
+  function renderVarStrip(blocked) {
+    const pills = [1, 2, 3, 4, 5, 6, 7].map(function(num) {
+      const isHit = blocked.has(num);
+      return '<span class="var-pill' + (isHit ? " is-blocked" : "") + '">' + num + " " + esc(RISK_VARS[num].short) + (isHit ? " [차단]" : "") + "</span>";
+    });
+    elVarPills.innerHTML = pills.join("");
+  }
+
+  function renderTool1() {
+    const blocked = getBlockedVars();
+    buildConditionButtons();
+    buildFamilyButtons();
+    renderVarStrip(blocked);
+
+    const rawQ = state.searchQuery.trim();
+    const qNorm = normText(rawQ);
+
+    const familyMatched = EXERCISES.filter(function(ex) {
+      if (state.selectedFamily !== "전체" && ex.family !== state.selectedFamily) return false;
+      if (!qNorm) return true;
+      const hay = normText(ex.name + " " + ex.primary + " " + ex.equipment + " " + ex.family);
+      return hay.indexOf(qNorm) !== -1;
+    });
+
+    const analyzed = familyMatched.map(function(ex, idx) {
+      const overlap = ex.risk_vars.filter(function(v) { return blocked.has(v); });
+      const nameHit = qNorm ? (normText(ex.name).indexOf(qNorm) !== -1 ? 1 : 0) : 0;
+      return {
+        ex: ex,
+        idx: idx,
+        overlap: overlap,
+        isCaution: overlap.length > 0,
+        nameHit: nameHit
+      };
+    });
+
+    const cautionCount = analyzed.filter(function(item) { return item.isCaution; }).length;
+    const safeCount = analyzed.length - cautionCount;
+
+    document.getElementById("cnt-all").textContent = String(analyzed.length);
+    document.getElementById("cnt-caution").textContent = String(cautionCount);
+    document.getElementById("cnt-safe").textContent = String(safeCount);
+
+    const tabBtns = elStatusTabs.querySelectorAll(".st-btn");
+    tabBtns.forEach(function(btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-status") === state.statusFilter);
+    });
+
+    let visible = analyzed.filter(function(item) {
+      if (state.statusFilter === "caution") return item.isCaution;
+      if (state.statusFilter === "safe") return !item.isCaution;
+      return true;
+    });
+
+    visible.sort(function(a, b) {
+      if (qNorm && a.nameHit !== b.nameHit) return b.nameHit - a.nameHit;
+      if (blocked.size > 0 && a.isCaution !== b.isCaution) return a.isCaution ? -1 : 1;
+      if (a.overlap.length !== b.overlap.length) return b.overlap.length - a.overlap.length;
+      return a.idx - b.idx;
+    });
+
+    if (blocked.size === 0) {
+      elActiveSummary.textContent = "상황 미선택 · 전체 120선 열람 (" + visible.length + "개 표시)";
+    } else {
+      const activeNames = CONDITIONS.filter(function(c) { return state.selectedConditions.has(c.id); }).map(function(c) { return c.label; });
+      const varNums = Array.from(blocked).sort().join(", ");
+      elActiveSummary.textContent = activeNames.join(" + ") + " (변수 " + varNums + " 차단) · " + visible.length + "개 표시";
+    }
+
+    if (visible.length === 0) {
+      elResultsGrid.innerHTML =
+        '<div class="empty-state" style="grid-column:1 / -1;">' +
+          '현재 검색어 또는 필터 조건과 일치하는 동작이 없습니다. 검색어를 지우거나 "전체" 계열·전체 결과 탭을 선택해 주세요.' +
+        "</div>";
+      return;
+    }
+
+    elResultsGrid.innerHTML = visible.map(function(item) {
+      const ex = item.ex;
+      const isCaution = item.isCaution;
+      const badgeHtml = isCaution
+        ? '<span class="status-badge is-caution">[주의·우회 권장]</span>'
+        : '<span class="status-badge is-safe">[현재 조건 적합]</span>';
+
+      const overlapHint = isCaution
+        ? '<span style="font-size:12px;font-weight:600;color:var(--warn);">차단 변수 ' + item.overlap.join(", ") + '번 해당</span>'
+        : (blocked.size > 0
+            ? '<span style="font-size:12px;font-weight:600;color:var(--accent);">차단 변수 미해당</span>'
+            : (ex.risk_vars.length === 0 ? '<span style="font-size:12px;font-weight:600;color:var(--accent);">부하 변수 없음</span>' : ""));
+
+      const varsHtml = ex.risk_vars.length === 0
+        ? '<span class="ex-var-tag is-zero">부하 변수 0개 · 기본 저부하 동작</span>'
+        : ex.risk_vars.map(function(v) {
+            const hit = blocked.has(v);
+            return '<span class="ex-var-tag' + (hit ? " is-hit" : "") + '">변수 ' + v + " · " + esc(RISK_VARS[v].short) + (hit ? " [차단]" : "") + "</span>";
+          }).join("");
+
+      return (
+        '<article class="ex-card' + (isCaution ? " is-caution" : "") + '">' +
+          '<div class="ex-card-top">' +
+            '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' + badgeHtml + overlapHint + "</div>" +
+            '<span class="ex-meta">' + esc(ex.family) + " · " + esc(ex.equipment) + "</span>" +
+          "</div>" +
+          '<div class="ex-body">' +
+            '<h3 class="ex-title">' + esc(ex.name) + "</h3>" +
+            '<div class="ex-primary">주동근: ' + esc(ex.primary) + "</div>" +
+            '<div class="ex-vars">' + varsHtml + "</div>" +
+            '<div class="ex-caution-box"><strong>' + (isCaution ? "주의 이유:" : "주의 기준:") + "</strong> " + esc(ex.caution_when) + "</div>" +
+            '<div class="ex-subs">' +
+              '<div class="ex-subs-head">1·2·3순위 대체 동작</div>' +
+              '<div class="ex-sub-row"><span class="ex-sub-rank">1순위</span>' + formatSub(ex.sub1) + "</div>" +
+              '<div class="ex-sub-row"><span class="ex-sub-rank">2순위</span>' + formatSub(ex.sub2) + "</div>" +
+              '<div class="ex-sub-row"><span class="ex-sub-rank">3순위</span>' + formatSub(ex.sub3) + "</div>" +
+            "</div>" +
+            '<div class="ex-cue"><strong>현장 외적 큐잉:</strong> "' + esc(ex.cue) + '"</div>' +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  elCondBtns.addEventListener("click", function(e) {
+    const btn = e.target.closest(".cond-btn");
+    if (!btn) return;
+    const id = btn.getAttribute("data-cond");
+    if (state.selectedConditions.has(id)) {
+      state.selectedConditions.delete(id);
+    } else {
+      state.selectedConditions.add(id);
+    }
+    renderTool1();
+    renderTool3();
+  });
+
+  elFamilyFilters.addEventListener("click", function(e) {
+    const btn = e.target.closest(".fam-btn");
+    if (!btn) return;
+    state.selectedFamily = btn.getAttribute("data-family");
+    renderTool1();
+  });
+
+  elSearchInput.addEventListener("input", function() {
+    state.searchQuery = elSearchInput.value;
+    renderTool1();
+  });
+
+  elClearSearch.addEventListener("click", function() {
+    state.searchQuery = "";
+    elSearchInput.value = "";
+    renderTool1();
+    elSearchInput.focus();
+  });
+
+  elResetTool1.addEventListener("click", function() {
+    state.selectedConditions.clear();
+    state.selectedFamily = "전체";
+    state.searchQuery = "";
+    state.statusFilter = "all";
+    elSearchInput.value = "";
+    renderTool1();
+    renderTool3();
+  });
+
+  elStatusTabs.addEventListener("click", function(e) {
+    const btn = e.target.closest(".st-btn");
+    if (!btn) return;
+    state.statusFilter = btn.getAttribute("data-status");
+    renderTool1();
+  });
+
+  elToggleExpand.addEventListener("click", function() {
+    state.expanded = !state.expanded;
+    elResultsFrame.classList.toggle("is-expanded", state.expanded);
+    elToggleExpand.textContent = state.expanded ? "창 높이 고정으로 접기" : "전체 목록 펼치기";
+  });
+
+  /* ==================== 도구 2: 1회 최대 무게 & 원판 계산기 ==================== */
+  const elRmWeight = document.getElementById("rm-weight");
+  const elRmReps = document.getElementById("rm-reps");
+  const elRmRepsRange = document.getElementById("rm-reps-range");
+  const elBarGroup = document.getElementById("bar-weight-group");
+  const elRmAvg = document.getElementById("rm-avg");
+  const elRmEpley = document.getElementById("rm-epley");
+  const elRmBrzycki = document.getElementById("rm-brzycki");
+  const elRmLombardi = document.getElementById("rm-lombardi");
+  const elRmNote = document.getElementById("rm-precision-note");
+  const elRmTbody = document.getElementById("rm-zones-tbody");
+  const elPlateVisuals = document.getElementById("plate-visuals");
+
+  const STANDARD_PLATES = [20, 15, 10, 5, 2.5, 1.25];
+  const RM_ZONES = [
+    { id: "strength", name: "최대 근력 구간", pct: 0.85, pctText: "85%", repsText: "4~6회", rirText: "남은 반복 1~2회", restText: "휴식 2.5~3분" },
+    { id: "hypertrophy", name: "근비대 주력 구간", pct: 0.75, pctText: "75%", repsText: "8~10회", rirText: "남은 반복 2회", restText: "휴식 2분" },
+    { id: "joint", name: "관절 친화·압력 관리 구간", pct: 0.65, pctText: "65%", repsText: "12~15회", rirText: "남은 반복 3회", restText: "휴식 1.5~2분" }
+  ];
+
+  function calcBarbellPlates(rawTargetKg, barKg) {
+    if (rawTargetKg < barKg - 1.25) {
+      return {
+        status: "below_bar",
+        loadableKg: Math.max(0, Math.round(rawTargetKg * 2) / 2),
+        perSideKg: 0,
+        summaryList: [],
+        flatPlates: []
+      };
+    }
+    const loadableKg = Math.max(barKg, Math.round(rawTargetKg / 2.5) * 2.5);
+    const perSideKg = Math.round(((loadableKg - barKg) / 2) * 100) / 100;
+    let rem = perSideKg;
+    const summaryList = [];
+    const flatPlates = [];
+
+    STANDARD_PLATES.forEach(function(p) {
+      const cnt = Math.floor((rem + 1e-6) / p);
+      if (cnt > 0) {
+        summaryList.push({ weight: p, count: cnt });
+        for (let i = 0; i < cnt; i++) {
+          flatPlates.push(p);
+        }
+        rem = Math.round((rem - cnt * p) * 100) / 100;
+      }
+    });
+
+    return {
+      status: flatPlates.length === 0 ? "empty_bar" : "loaded",
+      loadableKg: loadableKg,
+      perSideKg: perSideKg,
+      summaryList: summaryList,
+      flatPlates: flatPlates
+    };
+  }
+
+  function plateCssClass(p) {
+    if (p === 20) return "p-20";
+    if (p === 15) return "p-15";
+    if (p === 10) return "p-10";
+    if (p === 5) return "p-5";
+    if (p === 2.5) return "p-2-5";
+    return "p-1-25";
+  }
+
+  function formatKg(val) {
+    const rounded = Math.round(val * 10) / 10;
+    return Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1);
+  }
+
+  function formatSideKg(val) {
+    const rounded = Math.round(val * 100) / 100;
+    return String(rounded);
+  }
+
+  function renderTool2() {
+    let w = parseFloat(elRmWeight.value);
+    if (!Number.isFinite(w) || w <= 0) w = 1;
+    if (w > 500) w = 500;
+    state.rmWeight = w;
+
+    let r = parseInt(elRmReps.value, 10);
+    let clampedWarning = "";
+    if (!Number.isFinite(r) || r < 1) r = 1;
+    if (r > 12) {
+      clampedWarning = "입력하신 반복 횟수가 12회를 넘어 12회 상한 기준으로 계산했습니다. 10장 근거상 3~8회 구간 기록이 가장 정확합니다.";
+      r = 12;
+    }
+    state.rmReps = r;
+    elRmRepsRange.value = String(r);
+
+    let epley, brzycki, lombardi;
+    if (r === 1) {
+      epley = w;
+      brzycki = w;
+      lombardi = w;
+    } else {
+      epley = w * (1 + r / 30);
+      brzycki = (w * 36) / (37 - r);
+      lombardi = w * Math.pow(r, 0.10);
+    }
+    const avg = (epley + brzycki + lombardi) / 3;
+
+    elRmAvg.textContent = formatKg(avg) + " kg";
+    elRmEpley.textContent = formatKg(epley) + " kg";
+    elRmBrzycki.textContent = formatKg(brzycki) + " kg";
+    elRmLombardi.textContent = formatKg(lombardi) + " kg";
+
+    if (clampedWarning) {
+      elRmNote.textContent = clampedWarning;
+    } else if (r <= 2) {
+      elRmNote.textContent = "1~2회 직접 측정 근접 구간: 입력 중량이 사실상 최대 근력 기준선입니다. 보수적 훈련 계획은 브르지키 기준치도 함께 참고하세요.";
+    } else if (r <= 8) {
+      elRmNote.textContent = "3~8회 핵심 정밀 구간 (10장 기준 결정계수 0.97~0.99): 에플리·브르지키·롬바르디 편차가 가장 좁아 훈련 중량 설정에 최적인 구간입니다.";
+    } else if (r <= 10) {
+      elRmNote.textContent = "9~10회 유효 상한 구간: 에플리와 브르지키가 1.333배에서 만납니다. 데드리프트는 전 공식이 9~14퍼센트 낮게 잡히나 안전상 보수값을 그대로 쓰세요.";
+    } else {
+      elRmNote.textContent = "11~12회 근지구력 혼입 구간: 대사 피로와 개인차로 공식 간 간격이 넓어집니다. 다음 주 첫 본 세트에서 5~8회 기록으로 다시 검증하는 편이 정확합니다.";
+    }
+
+    const barButtons = elBarGroup.querySelectorAll(".seg-btn");
+    barButtons.forEach(function(b) {
+      const active = parseInt(b.getAttribute("data-bar"), 10) === state.barWeight;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const rowsHtml = [];
+    const visualsHtml = [];
+
+    RM_ZONES.forEach(function(z) {
+      const rawTarget = avg * z.pct;
+      const calc = calcBarbellPlates(rawTarget, state.barWeight);
+
+      let loadCellText = "";
+      let plateSummaryText = "";
+      let sleeveInnerHtml = "";
+
+      if (calc.status === "below_bar") {
+        loadCellText = "빈 바(" + state.barWeight + "kg) 미만";
+        plateSummaryText = "덤벨·머신 또는 " + (state.barWeight === 20 ? "15kg 바 " : "") + "권장";
+        sleeveInnerHtml = '<div style="padding:0 12px;font-size:13.5px;font-weight:700;color:var(--signal-ink);">목표 중량(' + formatKg(rawTarget) + "kg)이 선택한 " + state.barWeight + "kg 빈 바보다 가볍습니다. " + (state.barWeight === 20 ? "15kg 바 전환 또는 " : "") + "덤벨·케이블·머신으로 중량을 맞추세요.</div>";
+      } else if (calc.status === "empty_bar") {
+        loadCellText = formatKg(calc.loadableKg) + " kg";
+        plateSummaryText = "원판 0장 (빈 바 단독)";
+        sleeveInnerHtml =
+          '<div class="bar-shaft"></div>' +
+          '<div class="bar-collar">바 ' + state.barWeight + "kg</div>" +
+          '<div style="padding:0 12px;font-size:13px;font-weight:700;color:var(--blue);">원판 없음 (빈 바 단독 적재)</div>' +
+          '<div class="bar-tip"></div>';
+      } else {
+        loadCellText = formatKg(calc.loadableKg) + " kg";
+        const parts = calc.summaryList.map(function(item) {
+          return item.weight + "kg × " + item.count;
+        });
+        plateSummaryText = parts.join(" + ") + " (한쪽 " + formatSideKg(calc.perSideKg) + "kg)";
+        const blocksHtml = calc.flatPlates.map(function(p) {
+          return '<div class="plate-block ' + plateCssClass(p) + '" title="' + p + '킬로그램 원판">' + p + "</div>";
+        }).join("");
+        sleeveInnerHtml =
+          '<div class="bar-shaft"></div>' +
+          '<div class="bar-collar">바 ' + state.barWeight + "kg</div>" +
+          '<div class="plate-stack">' + blocksHtml + "</div>" +
+          '<div class="bar-tip"></div>';
+      }
+
+      rowsHtml.push(
+        "<tr>" +
+          "<td><strong>" + esc(z.name) + "</strong></td>" +
+          "<td><strong>" + esc(z.pctText) + "</strong> · " + esc(z.repsText) + "<br><span style=\"font-size:13px;color:var(--ink2);\">" + esc(z.rirText) + " · " + esc(z.restText) + "</span></td>" +
+          '<td style="font-family:var(--mono);font-weight:600;">' + formatKg(rawTarget) + " kg</td>" +
+          '<td style="font-family:var(--mono);font-weight:600;color:var(--accent);">' + esc(loadCellText) + "</td>" +
+          "<td>" + esc(plateSummaryText) + "</td>" +
+        "</tr>"
+      );
+
+      visualsHtml.push(
+        '<div class="plate-zone-card">' +
+          '<div class="pz-head">' +
+            "<span>" + esc(z.name) + " (" + esc(z.pctText) + " · " + esc(z.repsText) + " · " + esc(z.rirText) + ")</span>" +
+            '<span class="pz-total">목표 적재: ' + esc(loadCellText) + "</span>" +
+          "</div>" +
+          '<div class="pz-body">' +
+            '<div class="sleeve-diagram">' + sleeveInnerHtml + "</div>" +
+            '<div class="pz-text">한쪽 슬리브 구성: <code>' + esc(plateSummaryText) + "</code> · 양쪽 동일 적재 (빈 바 " + state.barWeight + "kg 기준)</div>" +
+          "</div>" +
+        "</div>"
+      );
+    });
+
+    elRmTbody.innerHTML = rowsHtml.join("");
+    elPlateVisuals.innerHTML = visualsHtml.join("");
+  }
+
+  elRmWeight.addEventListener("input", renderTool2);
+  elRmReps.addEventListener("input", function() {
+    renderTool2();
+  });
+  elRmRepsRange.addEventListener("input", function() {
+    elRmReps.value = elRmRepsRange.value;
+    renderTool2();
+  });
+
+  document.getElementById("tool-1rm").addEventListener("click", function(e) {
+    const wDelta = e.target.closest("[data-wdelta]");
+    if (wDelta) {
+      const cur = parseFloat(elRmWeight.value) || 0;
+      const next = Math.max(1, Math.min(500, cur + parseFloat(wDelta.getAttribute("data-wdelta"))));
+      elRmWeight.value = String(next);
+      renderTool2();
+      return;
+    }
+    const wSet = e.target.closest("[data-wset]");
+    if (wSet) {
+      elRmWeight.value = wSet.getAttribute("data-wset");
+      renderTool2();
+      return;
+    }
+    const rDelta = e.target.closest("[data-rdelta]");
+    if (rDelta) {
+      const curR = parseInt(elRmReps.value, 10) || 1;
+      const nextR = Math.max(1, Math.min(12, curR + parseInt(rDelta.getAttribute("data-rdelta"), 10)));
+      elRmReps.value = String(nextR);
+      renderTool2();
+      return;
+    }
+    const rSet = e.target.closest("[data-rset]");
+    if (rSet) {
+      elRmReps.value = rSet.getAttribute("data-rset");
+      renderTool2();
+      return;
+    }
+    const barBtn = e.target.closest("[data-bar]");
+    if (barBtn) {
+      state.barWeight = parseInt(barBtn.getAttribute("data-bar"), 10);
+      renderTool2();
+    }
+  });
+
+  /* ==================== 도구 3: 주간 분할 진단기 ==================== */
+  const elDaysGroup = document.getElementById("split-days-group");
+  const elSplitCondGroup = document.getElementById("split-cond-group");
+  const elSplitResult = document.getElementById("split-result");
+
+  const SPLIT_PLANS = {
+    2: {
+      standard: {
+        splitName: "전신 무분할 (A·B 교대, 주 2회)",
+        weeklySets: "부위당 주 8~10세트 (회당 종목별 4세트 · 세션 16~20세트)",
+        sessionMeta: "50~60분 · 다관절 2.5~3분 / 단관절 1.5분 · 남은 반복 수 1~2회",
+        deloadRule: "5주 증량 + 6주 차 디로드 (빈도 주 2회 유지, 작업 세트 50% 감량)",
+        deloadWeeks: [6, 12],
+        principle: "14장·32장 원칙: 주 2회 출석 시 부위를 나누면 자극 간격이 7일 이상 벌어져 근단백질 합성 신호(36~48시간)가 끊깁니다. 매 회 6대 동작 계열(무릎 우세·경첩·수평 밀기/당기기·수직·코어)을 1종목씩 배치해 하루를 빠져도 주간 빈도와 근력 학습 기회를 지킵니다.",
+        sessions: [
+          {
+            day: "1일차 (예: 월요일) · 전신 A (스쿼트 1번 슬롯)",
+            families: ["무릎 우세 하체", "수평 밀기", "수평 당기기", "고관절 경첩", "코어·안정화"],
+            scheme: "1번 주역 4세트(6~8회) · 나머지 각 3~4세트(8~12회) · 남은 반복 1~2회"
+          },
+          {
+            day: "2일차 (예: 목요일) · 전신 B (경첩·수직 1번 슬롯)",
+            families: ["고관절 경첩", "수직 밀기", "수직 당기기", "런지·단측 하체", "팔·어깨 단관절"],
+            scheme: "1번 주역 4세트(6~8회) · 나머지 각 3~4세트(8~12회) · 남은 반복 1~2회"
+          }
+        ]
+      },
+      low: {
+        splitName: "저부하 전신 무분할 (직립·고정 기구 중심, 주 2회)",
+        weeklySets: "부위당 주 6~8세트 (회당 종목별 3세트 · 세션 12~15세트)",
+        sessionMeta: "45~50분 · 휴식 2분 고정 · 남은 반복 수 3~4회 (호흡 내쉬기)",
+        deloadRule: "4주 적응 + 5주 차 조기 디로드 (세트 50% 감량, 중량 15% 하향)",
+        deloadWeeks: [5, 10],
+        principle: "32장 저부하 필터: 숨 참기(변수 1)·머리 역전 와위(변수 2)·충격(변수 3)·반동(변수 7)을 끄고, 직립·좌식 머신·케이블 위주로 부위당 주 6~8세트를 안전하게 누적합니다. 주 2~3회 존2 저충격 유산소 20~30분을 별도 병행합니다.",
+        sessions: [
+          {
+            day: "1일차 (예: 월요일) · 저부하 전신 A",
+            families: ["무릎 우세 하체", "수평 밀기", "수평 당기기", "고관절 신전·둔근", "코어·안정화"],
+            scheme: "전 종목 3세트(10~15회) · 2~3초 천천히 내리기 · 남은 반복 3회"
+          },
+          {
+            day: "2일차 (예: 목요일) · 저부하 전신 B",
+            families: ["둔근·햄스트링 단관절", "수직 밀기", "수직 당기기", "종아리·발목 단관절", "팔·어깨 단관절"],
+            scheme: "전 종목 3세트(10~15회) · 밀고 당길 때 입으로 내쉬기 고정"
+          }
+        ]
+      }
+    },
+    3: {
+      standard: {
+        splitName: "전신 무분할 3일 순환 (요일별 1번 주역 교대)",
+        weeklySets: "부위당 주 10~14세트 (회당 종목별 3~4세트 · 세션 15~18세트)",
+        sessionMeta: "55~65분 · 1번 슬롯 2.5~3분 / 보조 1.5~2분 · 남은 반복 수 1~2회",
+        deloadRule: "5주 증량 + 6주 차 디로드 (출석 3일 유지, 세트 수 절반·노력도 하향)",
+        deloadWeeks: [6, 12],
+        principle: "14장·32장 표준 해법: 매번 벤치나 스쿼트만 1번에 두면 뒷순서 부위가 항상 피로한 채 훈련합니다(후순위 반복 약 25~32% 감소). 월 스쿼트·수 경첩/당기기·금 밀기를 1번 슬롯으로 순환시켜 모든 대근육에 주 3회 합성 스위치를 켭니다.",
+        sessions: [
+          {
+            day: "1일차 (월) · 전신 A (스쿼트 1번 주역)",
+            families: ["무릎 우세 하체", "수평 밀기", "수평 당기기", "고관절 신전·둔근", "코어·안정화"],
+            scheme: "1번 4세트(6~8회) · 2~3번 각 3~4세트(8~10회) · 마무리 3세트"
+          },
+          {
+            day: "2일차 (수) · 전신 B (경첩·당기기 1번 주역)",
+            families: ["고관절 경첩", "수직 당기기", "수직 밀기", "둔근·햄스트링 단관절", "팔·어깨 단관절"],
+            scheme: "1번 4세트(5~8회) · 2~3번 각 3~4세트(8~12회) · 단관절 3세트"
+          },
+          {
+            day: "3일차 (금) · 전신 C (밀기·단측 1번 주역)",
+            families: ["수평 밀기", "런지·단측 하체", "수평 당기기", "종아리·발목 단관절", "코어·안정화"],
+            scheme: "1번 4세트(6~10회) · 2~3번 각 3세트(8~12회) · 코어 3세트"
+          }
+        ]
+      },
+      low: {
+        splitName: "저부하 전신 3일 순환 (관절·압력 분산 모드)",
+        weeklySets: "부위당 주 8~10세트 (회당 종목별 2~3세트 · 세션 12~14세트)",
+        sessionMeta: "45~55분 · 휴식 2분 · 남은 반복 수 3~4회 (반동 금지)",
+        deloadRule: "4주 점진 + 5주 차 조기 디로드 (세트 50% 감량, 중량 15~20% 하향)",
+        deloadWeeks: [5, 10],
+        principle: "32장·27~28장 통합 설계: 주 3일 빈도는 유지해 신경 협응과 혈당·혈압 개선 효과를 챙기되, 회당 세트를 2~3세트로 분산해 후반 허리 말림(변수 5·6)과 피로 발살바(변수 1)를 원천 차단합니다.",
+        sessions: [
+          {
+            day: "1일차 (월) · 저부하 전신 A",
+            families: ["무릎 우세 하체", "수평 밀기", "수평 당기기", "코어·안정화"],
+            scheme: "각 3세트(10~15회) · 남은 반복 3회 · 2~3초 하강 제동"
+          },
+          {
+            day: "2일차 (수) · 저부하 전신 B",
+            families: ["둔근·햄스트링 단관절", "수직 밀기", "수직 당기기", "종아리·발목 단관절"],
+            scheme: "각 2~3세트(10~15회) · 직립·좌식 호흡 개방 유지"
+          },
+          {
+            day: "3일차 (금) · 저부하 전신 C",
+            families: ["고관절 신전·둔근", "수평 밀기", "수평 당기기", "팔·어깨 단관절"],
+            scheme: "각 2~3세트(12~15회) · 관절 끝 각도 직전 정지"
+          }
+        ]
+      }
+    },
+    4: {
+      standard: {
+        splitName: "상·하체 2분할 (상체 2일 · 하체 2일)",
+        weeklySets: "부위당 주 10~16세트 (회당 부위별 5~8세트 · 세션 16~20세트)",
+        sessionMeta: "55~65분 · 다관절 2.5~3분 / 단관절 1.5분 · 남은 반복 수 1~2회",
+        deloadRule: "5주 증량 + 6주 차 디로드 (상2·하2 빈도 유지, 작업 세트 절반)",
+        deloadWeeks: [6, 12],
+        principle: "14장·32장 중급 표준: 주 4일 출석이 안정되면 상체와 하체를 분리해 회당 부위별 5~8세트를 고품질로 채우고(주 총 10~16세트), 2026년 미국스포츠의학회 지침대로 주 2회 자극 빈도를 확보합니다. 하루 결석 시 다음 날 무분할로 통합해 주 2회 빈도를 사수합니다.",
+        sessions: [
+          {
+            day: "1일차 (월) · 상체 A (수평 밀기·당기기 중심)",
+            families: ["수평 밀기", "수평 당기기", "수직 밀기", "수직 당기기", "팔·어깨 단관절"],
+            scheme: "1~2번 다관절 각 4세트(6~10회) · 3~5번 각 3세트(10~15회)"
+          },
+          {
+            day: "2일차 (화) · 하체 A (무릎 우세 스쿼트 중심)",
+            families: ["무릎 우세 하체", "고관절 경첩", "둔근·햄스트링 단관절", "종아리·발목 단관절", "코어·안정화"],
+            scheme: "스쿼트 4세트(6~8회) · 보조 경첩/단관절 각 3~4세트(8~12회)"
+          },
+          {
+            day: "3일차 (목) · 상체 B (수직 밀기·당기기 중심)",
+            families: ["수직 당기기", "수직 밀기", "수평 밀기", "수평 당기기", "팔·어깨 단관절"],
+            scheme: "수직 패턴 각 4세트(8~10회) · 수평/단관절 각 3세트(10~15회)"
+          },
+          {
+            day: "4일차 (금) · 하체 B (경첩·단측 중심)",
+            families: ["고관절 경첩", "런지·단측 하체", "고관절 신전·둔근", "둔근·햄스트링 단관절", "코어·안정화"],
+            scheme: "경첩 4세트(5~8회) · 단측·둔근·코어 각 3~4세트(8~12회)"
+          }
+        ]
+      },
+      low: {
+        splitName: "저부하 상·하체 2분할 (고정 기구·유연한 회전)",
+        weeklySets: "부위당 주 8~12세트 (회당 부위별 4~6세트 · 세션 14~16세트)",
+        sessionMeta: "45~55분 · 휴식 2분 · 남은 반복 수 3회 (저충격 고정 궤적)",
+        deloadRule: "4주 증량 + 5주 차 조기 디로드 (세트 50% 감량, 직립·저항 조절)",
+        deloadWeeks: [5, 10],
+        principle: "상·하체를 나누되 무거운 축성 하중과 수평 와위를 머신·케이블·단측 동작으로 바꿔 회당 피로와 혈압 변동을 낮춥니다. 수요일·주말에는 저충격 존2 유산소를 20~30분 붙여 회복을 돕습니다.",
+        sessions: [
+          {
+            day: "1일차 (월) · 저부하 상체 A",
+            families: ["수평 밀기", "수평 당기기", "팔·어깨 단관절"],
+            scheme: "주력 3세트(10~12회) · 보조 2~3세트(12~15회) · 남은 반복 3회"
+          },
+          {
+            day: "2일차 (화) · 저부하 하체 A",
+            families: ["무릎 우세 하체", "둔근·햄스트링 단관절", "종아리·발목 단관절", "코어·안정화"],
+            scheme: "고정 궤적·직립 동작 각 3세트(10~15회) · 반동 정지"
+          },
+          {
+            day: "3일차 (목) · 저부하 상체 B",
+            families: ["수직 당기기", "수직 밀기", "수평 당기기", "팔·어깨 단관절"],
+            scheme: "견갑면 각도 유지 각 3세트(10~15회) · 숨 내쉬기 고정"
+          },
+          {
+            day: "4일차 (금) · 저부하 하체 B",
+            families: ["런지·단측 하체", "고관절 신전·둔근", "둔근·햄스트링 단관절", "코어·안정화"],
+            scheme: "편측 균형·케이블·브리지 각 3세트(10~15회) · 남은 반복 3회"
+          }
+        ]
+      }
+    },
+    5: {
+      standard: {
+        splitName: "상·하체 2회 + 약점/컨디셔닝 1일 (또는 밀·당·하 5일 순환)",
+        weeklySets: "부위당 주 12~16세트 (회당 부위 한도 6세트 이하로 5일 분산)",
+        sessionMeta: "50~60분 · 다관절 2.5~3분 / 단관절 1.5분 · 남은 반복 수 1~2회",
+        deloadRule: "5주 증량 + 6주 차 디로드 (5일 중 4일만 수행하거나 전 세션 세트 50% 감량)",
+        deloadWeeks: [6, 12],
+        principle: "14장 핵심 경고: 주 5일이라도 월 가슴·화 등처럼 부위별 5분할(주 1회 몰아 하기)을 하면 후반 12세트 이후 자세가 무너지고 단백질 합성 창을 주 1회만 켭니다. 상·하체 2회(주 2회 빈도 확보) + 5일차 약점(팔·후면어깨·종아리·코어) 보강 또는 밀기·당기기·하체 순환으로 품질을 극대화합니다.",
+        sessions: [
+          {
+            day: "1일차 (월) · 상체 A (수평 밀·당 중심)",
+            families: ["수평 밀기", "수평 당기기", "수직 밀기", "팔·어깨 단관절"],
+            scheme: "주력 3~4세트(6~10회) · 단관절 3세트(10~15회)"
+          },
+          {
+            day: "2일차 (화) · 하체 A (무릎 우세 중심)",
+            families: ["무릎 우세 하체", "둔근·햄스트링 단관절", "종아리·발목 단관절", "코어·안정화"],
+            scheme: "스쿼트 4세트(6~8회) · 보조 3세트(10~15회)"
+          },
+          {
+            day: "3일차 (수) · 상체 B (수직 당·밀 중심)",
+            families: ["수직 당기기", "수직 밀기", "수평 당기기", "팔·어깨 단관절"],
+            scheme: "수직 패턴 각 3~4세트(8~12회) · 어깨·팔 3세트"
+          },
+          {
+            day: "4일차 (목) · 하체 B (경첩·단측 중심)",
+            families: ["고관절 경첩", "런지·단측 하체", "고관절 신전·둔근", "코어·안정화"],
+            scheme: "경첩 3~4세트(5~8회) · 단측·둔근 3세트(8~12회)"
+          },
+          {
+            day: "5일차 (토) · 약점 보강 + 존2 유산소",
+            families: ["팔·어깨 단관절", "고관절 신전·둔근", "종아리·발목 단관절", "코어·안정화"],
+            scheme: "약점 부위 3세트(12~15회, 남은 반복 1~2회) + 존2 25분"
+          }
+        ]
+      },
+      low: {
+        splitName: "저부하 5일 초분산 분할 (세션 피로 최소화 · 주 2회 이상 빈도)",
+        weeklySets: "부위당 주 10~12세트 (회당 부위별 2~3세트로 가볍게 분산)",
+        sessionMeta: "35~45분 · 휴식 1.5~2분 · 남은 반복 수 3~4회 (짧고 자주)",
+        deloadRule: "4주 순환 + 5주 차 조기 디로드 (회당 2세트 이하 최소 유지 모드)",
+        deloadWeeks: [5, 10],
+        principle: "32장 분산 자극 원리: 회복 여력이 낮거나 관절·혈압 관리가 필요할 때는 주 5일 출석을 고강도 5분할이 아니라 회당 35~45분의 짧은 저부하 분산 세션으로 쪼개어 관절 염증과 혈압 급등 없이 주간 10~12세트를 채웁니다.",
+        sessions: [
+          {
+            day: "1일차 (월) · 밀기·코어 A",
+            families: ["수평 밀기", "수직 밀기", "코어·안정화"],
+            scheme: "종목당 2~3세트(10~15회) · 남은 반복 3회 · 내쉬기 고정"
+          },
+          {
+            day: "2일차 (화) · 당기기·둔근 A",
+            families: ["수평 당기기", "고관절 신전·둔근", "팔·어깨 단관절"],
+            scheme: "종목당 2~3세트(10~15회) · 가슴 지지·머신 우선"
+          },
+          {
+            day: "3일차 (수) · 하체·발목 B",
+            families: ["무릎 우세 하체", "둔근·햄스트링 단관절", "종아리·발목 단관절"],
+            scheme: "종목당 2~3세트(10~15회) · 무릎·발목 끝 각도 절제"
+          },
+          {
+            day: "4일차 (금) · 상체·등 B",
+            families: ["수직 당기기", "수평 밀기", "팔·어깨 단관절"],
+            scheme: "종목당 2~3세트(12~15회) · 중립 그립 우선"
+          },
+          {
+            day: "5일차 (토) · 단측 하체·코어 + 존2",
+            families: ["런지·단측 하체", "둔근·햄스트링 단관절", "코어·안정화"],
+            scheme: "종목당 2~3세트(10~12회) + 실내 자전거·보행 25분"
+          }
+        ]
+      }
+    }
+  };
+
+  const FAMILY_FALLBACK = {
+    "고관절 경첩": "고관절 신전·둔근",
+    "수직 당기기": "수평 당기기",
+    "수직 밀기": "수평 밀기",
+    "런지·단측 하체": "고관절 신전·둔근"
+  };
+
+  function pickExerciseForSlot(family, cond, blocked, used) {
+    function scoreCandidate(ex) {
+      const overlap = ex.risk_vars.filter(function(v) { return blocked.has(v); }).length;
+      let penalty = overlap * 100;
+      if (cond === "low") {
+        // 저부하 모드에서는 변수 1,2,3,5,7 적은 동작과 머신·케이블·맨몸 우선
+        if (ex.risk_vars.indexOf(1) !== -1) penalty += 20;
+        if (ex.risk_vars.indexOf(2) !== -1) penalty += 20;
+        if (ex.risk_vars.indexOf(3) !== -1) penalty += 15;
+        if (ex.risk_vars.indexOf(5) !== -1) penalty += 12;
+        if (ex.risk_vars.indexOf(7) !== -1) penalty += 10;
+        penalty += ex.risk_vars.length * 2;
+      } else {
+        // 표준 모드에서는 대표 다관절을 앞세우되 중복은 피함
+        if (used.has(ex.name)) penalty += 30;
+      }
+      if (used.has(ex.name)) penalty += 25;
+      return penalty;
+    }
+
+    let pool = EXERCISES.filter(function(ex) { return ex.family === family; });
+    pool.sort(function(a, b) { return scoreCandidate(a) - scoreCandidate(b); });
+    let best = pool[0];
+    let bestOverlap = best.risk_vars.filter(function(v) { return blocked.has(v); }).length;
+
+    if (bestOverlap > 0 && FAMILY_FALLBACK[family]) {
+      const altPool = EXERCISES.filter(function(ex) { return ex.family === FAMILY_FALLBACK[family]; });
+      altPool.sort(function(a, b) { return scoreCandidate(a) - scoreCandidate(b); });
+      if (altPool.length > 0) {
+        const altOverlap = altPool[0].risk_vars.filter(function(v) { return blocked.has(v); }).length;
+        if (altOverlap < bestOverlap) {
+          best = altPool[0];
+          bestOverlap = altOverlap;
+        }
+      }
+    }
+
+    used.add(best.name);
+    return {
+      name: best.name,
+      substituted: bestOverlap > 0
+    };
+  }
+
+  function renderTool3() {
+    const dayBtns = elDaysGroup.querySelectorAll(".split-btn");
+    dayBtns.forEach(function(b) {
+      const active = parseInt(b.getAttribute("data-days"), 10) === state.splitDays;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const condBtns = elSplitCondGroup.querySelectorAll(".split-btn");
+    condBtns.forEach(function(b) {
+      const active = b.getAttribute("data-cond") === state.splitCond;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const plan = SPLIT_PLANS[state.splitDays][state.splitCond];
+    const blocked = getBlockedVars();
+    const usedNames = new Set();
+
+    const syncNote = blocked.size > 0
+      ? ' · <strong style="color:var(--signal-ink);">도구 1 차단 변수(' + Array.from(blocked).sort().join(", ") + "번) 우회 동작 자동 배치됨</strong>"
+      : " · 도구 1에서 불편 부위를 고르면 아래 추천 동작이 자동으로 안전 동작으로 바뀝니다.";
+
+    const rowsHtml = plan.sessions.map(function(sess) {
+      const picks = sess.families.map(function(fam) {
+        const picked = pickExerciseForSlot(fam, state.splitCond, blocked, usedNames);
+        return picked.name + (picked.substituted ? " (가동 범위 축소)" : "");
+      });
+      return (
+        "<tr>" +
+          "<td><strong>" + esc(sess.day) + "</strong></td>" +
+          "<td>" + sess.families.map(function(f) { return '<span class="ex-var-tag" style="margin:2px;">' + esc(f) + "</span>"; }).join(" ") + "</td>" +
+          "<td>" + esc(sess.scheme) + "</td>" +
+          "<td>" + picks.map(esc).join(" · ") + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    const weeksHtml = [];
+    for (let w = 1; w <= 12; w++) {
+      const isDeload = plan.deloadWeeks.indexOf(w) !== -1;
+      let label = "증량·유지";
+      if (isDeload) label = "디로드 50%";
+      else if (w === 1) label = "적응 시작";
+      else if (w === 11) label = "블록 고점";
+      weeksHtml.push(
+        '<div class="w-cell' + (isDeload ? " is-deload" : "") + '">' +
+          '<span class="w-num">' + w + "주</span>" +
+          "<span>" + label + "</span>" +
+        "</div>"
+      );
+    }
+
+    elSplitResult.innerHTML =
+      '<div class="split-kpis">' +
+        '<div class="split-kpi"><div class="k-lbl">권장 주간 분할</div><div class="k-val">' + esc(plan.splitName) + "</div></div>" +
+        '<div class="split-kpi"><div class="k-lbl">부위당 주간 목표 세트</div><div class="k-val">' + esc(plan.weeklySets) + "</div></div>" +
+        '<div class="split-kpi"><div class="k-lbl">세션 시간·휴식·여유</div><div class="k-val">' + esc(plan.sessionMeta) + "</div></div>" +
+        '<div class="split-kpi"><div class="k-lbl">디로드 주기·방식</div><div class="k-val">' + esc(plan.deloadRule) + "</div></div>" +
+      "</div>" +
+      '<div class="split-principle"><strong>14장·32장 설계 근거:</strong> ' + esc(plan.principle) + syncNote + "</div>" +
+      '<div class="tw"><table>' +
+        "<thead><tr><th>요일 · 세션</th><th>세션당 핵심 동작 계열</th><th>세트·반복·여유</th><th>현장 추천 배치 동작</th></tr></thead>" +
+        "<tbody>" + rowsHtml + "</tbody>" +
+      "</table></div>" +
+      '<div class="timeline-12w">' +
+        '<div class="ctrl-label" style="margin-bottom:4px;"><span>12주 순환 주기 및 디로드 지도</span><span class="sub-hint">적갈색으로 표시된 주간은 출석 빈도를 유지한 채 작업 세트를 절반으로 줄이는 계획적 디로드 주간입니다.</span></div>' +
+        '<div class="w12-grid">' + weeksHtml.join("") + "</div>" +
+      "</div>";
+  }
+
+  elDaysGroup.addEventListener("click", function(e) {
+    const btn = e.target.closest("[data-days]");
+    if (!btn) return;
+    state.splitDays = parseInt(btn.getAttribute("data-days"), 10);
+    renderTool3();
+  });
+
+  elSplitCondGroup.addEventListener("click", function(e) {
+    const btn = e.target.closest("[data-cond]");
+    if (!btn) return;
+    state.splitCond = btn.getAttribute("data-cond");
+    renderTool3();
+  });
+
+  /* 초기 실행 */
+  renderTool1();
+  renderTool2();
+  renderTool3();
+})();
+</script>
+</body>
+</html>
